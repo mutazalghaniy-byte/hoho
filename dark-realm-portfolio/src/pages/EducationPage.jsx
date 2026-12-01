@@ -263,18 +263,18 @@ export default function EducationPage() {
 
   return (
     <MainLayout>
-      <section className="relative -mx-6 sm:-mx-10 md:-mx-14 -mt-24 md:-mt-28 min-h-screen border-b border-iron bg-[#060608] text-bone">
+      <section className="relative -mx-4 sm:-mx-8 md:-mx-12 -mt-24 md:-mt-28 min-h-screen border-b border-iron bg-[#060608] text-bone overflow-x-clip">
         <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-12">
           {/* ===================================================================
               KOLOM KIRI (6 KOLOM): PETA INDONESIA FULL DENGAN DEEP ZOOM
           =================================================================== */}
-          <div className="relative min-h-[420px] lg:min-h-screen lg:col-span-6 border-b lg:border-b-0 lg:border-r border-iron bg-[#070709] overflow-hidden">
+          <div className="relative h-[380px] sm:h-[440px] lg:h-auto lg:min-h-screen lg:col-span-6 border-b lg:border-b-0 lg:border-r border-iron bg-[#070709] overflow-hidden">
             {/* Grid Kartografi & Cahaya Latar */}
             <div className="pointer-events-none absolute inset-0 opacity-25 bg-[radial-gradient(#4d4444_1px,transparent_1px)] [background-size:20px_20px]" />
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(163,19,32,0.24),transparent_68%)]" />
 
             {/* HUD Kiri Atas di Dalam Area Peta */}
-            <div className="absolute top-24 left-5 sm:left-8 z-20 flex flex-col gap-2">
+            <div className="absolute top-24 left-4 sm:left-8 z-20 flex flex-col gap-2">
               <Link
                 to="/"
                 className="inline-flex w-fit items-center gap-2 border border-iron bg-obsidian/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-ash hover:border-blood hover:text-bone backdrop-blur-md transition-colors"
@@ -513,7 +513,7 @@ export default function EducationPage() {
             </motion.svg>
 
             {/* Indikator Target Lokasi di Bawah Peta */}
-            <div className="absolute bottom-4 left-5 right-5 z-20 flex items-center justify-between border border-iron/90 bg-obsidian/90 px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] backdrop-blur-md">
+            <div className="absolute bottom-4 left-4 right-4 sm:left-5 sm:right-5 z-20 flex items-center justify-between border border-iron/90 bg-obsidian/90 px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] backdrop-blur-md">
               <span className="inline-flex items-center gap-2 text-[#ff2a3c] font-bold">
                 <span className="h-2 w-2 rounded-full bg-[#ff2a3c] animate-ping" />
                 <ScrambleText
@@ -530,7 +530,7 @@ export default function EducationPage() {
           {/* ===================================================================
               KOLOM KANAN (6 KOLOM): 1 KARTU PENDIDIKAN + TOMBOL NAVIGASI
           =================================================================== */}
-          <div className="relative flex lg:col-span-6 flex-col justify-between bg-[#080708] px-6 sm:px-10 md:px-14 pt-24 lg:pt-28 pb-10">
+          <div className="relative flex lg:col-span-6 flex-col justify-between bg-[#080708] px-4 sm:px-8 md:px-12 lg:px-14 pt-8 lg:pt-28 pb-10">
             {/* Baris Atas: Judul Section & Dropdown Lompat Tahap */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -632,7 +632,7 @@ export default function EducationPage() {
                     boxShadow: "0 0 50px rgba(255,42,60,0.36)",
                     transition: { duration: 0.25 },
                   }}
-                  className="relative overflow-hidden border border-[#ff2a3c]/80 bg-[#0d0809] p-6 sm:p-8 shadow-[0_0_40px_rgba(163,19,32,0.28)]"
+                  className="relative overflow-hidden border border-[#ff2a3c]/80 bg-[#0d0809] p-5 sm:p-8 shadow-[0_0_40px_rgba(163,19,32,0.28)]"
                 >
                   {/* Efek Sapuan Scanline Merah saat Kartu Muncul */}
                   <motion.div
@@ -775,7 +775,7 @@ export default function EducationPage() {
             {/* KONTROL TOMBOL NAVIGASI ANTAR TEMPAT */}
             <div className="space-y-4 border-t border-iron/70 pt-5">
               {/* Baris Tombol Tahap Langsung (SD / SMP / SMA / KULIAH) */}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {educationJourney.map((stop, idx) => (
                   <motion.button
                     key={stop.id}

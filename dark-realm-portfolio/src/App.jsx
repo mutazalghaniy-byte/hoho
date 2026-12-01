@@ -10,6 +10,7 @@ import AboutPage from "./pages/AboutPage";
 import EducationPage from "./pages/EducationPage";
 import ContactPage from "./pages/ContactPage";
 import PageLoader from "./components/PageLoader";
+import ScrollReveal from "./components/ScrollReveal";
 import "./index.css";
 
 // Mengatur perpindahan scroll otomatis saat pindah halaman (/about, /education, /contact <-> /) atau klik anchor (/#projects, dll.)
@@ -33,15 +34,26 @@ function ScrollManager() {
   return null;
 }
 
-// Halaman Utama (/)
+// Halaman Utama (/) dengan Animasi Scroll Dua Arah (Muncul Lagi Saat Scroll Atas & Bawah)
 function HomePage() {
   return (
     <MainLayout>
-      <div className="space-y-8 md:space-y-12 pb-16">
-        <Hero />
-        <Skills />
-        <Projects />
-        <Contact />
+      <div className="space-y-8 md:space-y-12 pb-16 overflow-x-clip">
+        <ScrollReveal direction="up" amount={0.15}>
+          <Hero />
+        </ScrollReveal>
+
+        <ScrollReveal direction="left" amount={0.15}>
+          <Skills />
+        </ScrollReveal>
+
+        <ScrollReveal direction="right" amount={0.15}>
+          <Projects />
+        </ScrollReveal>
+
+        <ScrollReveal direction="up" amount={0.15}>
+          <Contact />
+        </ScrollReveal>
       </div>
     </MainLayout>
   );

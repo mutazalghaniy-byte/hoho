@@ -7,15 +7,17 @@ export default function MainLayout({ children }) {
   const scrollProgress = useScrollProgress();
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#090909] text-[#E8E2D6] selection:bg-[#A31320] selection:text-[#E8E2D6] overflow-x-hidden">
+    <div className="relative flex min-h-screen w-full flex-col bg-[#090909] text-[#E8E2D6] selection:bg-[#A31320] selection:text-[#E8E2D6] overflow-x-clip">
       {/* Global Paper & Film Grain Texture */}
       <div
         className="pointer-events-none fixed inset-0 z-50 realm-grain opacity-45 mix-blend-overlay"
         aria-hidden="true"
       />
 
-      {/* Custom Crimson Cursor (Desktop) */}
-      <CustomCursor />
+      {/* Custom Crimson Cursor (Hanya tampil di perangkat dengan pointer/mouse seperti Laptop & PC) */}
+      <div className="hidden md:block">
+        <CustomCursor />
+      </div>
 
       {/* Crimson Scroll Progress Blade */}
       <div
@@ -28,10 +30,10 @@ export default function MainLayout({ children }) {
       <Navbar />
 
       {/* Main Content Area:
-          - pt-24 md:pt-28 memberi jarak aman di bawah fixed Navbar
-          - Pembungkus kontainer menjaga margin kiri-kanan global agar teks tidak mentok ke pinggir layar */}
+          - Responsif dari HP (px-4), Tablet (sm:px-8), Laptop (lg:px-12), hingga PC (2xl:max-w-[1440px])
+          - pt-24 md:pt-28 memberi jarak aman di bawah fixed Navbar */}
       <main className="relative z-10 flex-1 w-full pt-24 md:pt-28">
-        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 md:px-12">
           {children}
         </div>
       </main>
