@@ -5,7 +5,6 @@ import MainLayout from "./layouts/MainLayout";
 import Hero from "./components/Hero";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Contact from "./components/Contact";
 import AboutPage from "./pages/AboutPage";
 import EducationPage from "./pages/EducationPage";
 import ContactPage from "./pages/ContactPage";
@@ -34,7 +33,7 @@ function ScrollManager() {
   return null;
 }
 
-// Halaman Utama (/) dengan Animasi Scroll Dua Arah (Muncul Lagi Saat Scroll Atas & Bawah)
+// Halaman Utama (/) dengan Animasi Scroll Dua Arah (Tanpa Komponen Contact)
 function HomePage() {
   return (
     <MainLayout>
@@ -49,10 +48,6 @@ function HomePage() {
 
         <ScrollReveal direction="right" amount={0.15}>
           <Projects />
-        </ScrollReveal>
-
-        <ScrollReveal direction="up" amount={0.15}>
-          <Contact />
         </ScrollReveal>
       </div>
     </MainLayout>
