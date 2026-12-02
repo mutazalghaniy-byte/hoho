@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowDownRight, Sparkles } from "lucide-react";
+import { ArrowDownRight, Sparkles, Radio } from "lucide-react";
 import { staggerContainer, inkFade } from "../animations/variants";
 
 const risingEmbers = [
@@ -39,6 +39,25 @@ export default function Hero() {
 
   // State untuk Typewriter Quote (Mengetik Kutipan)
   const [typedQuote, setTypedQuote] = useState("");
+
+  // State Jam Lokal WIB (UTC+7)
+  const [localTime, setLocalTime] = useState("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      });
+      setLocalTime(formatter.format(new Date()));
+    };
+    updateClock();
+    const clockInterval = setInterval(updateClock, 1000);
+    return () => clearInterval(clockInterval);
+  }, []);
 
   useEffect(() => {
     const currentRole = roleTitles[roleIndex];
@@ -162,7 +181,10 @@ export default function Hero() {
           >
             36° 12′ 08″ N // INTERSTICE REALM
           </motion.span>
-          <span className="hidden sm:inline">EDITION 2026</span>
+          <span className="hidden sm:inline-flex items-center gap-2 text-bone/80">
+            <Radio size={12} className="text-blood animate-pulse" />
+            WIB {localTime || "00:00:00"} // EDITION 2026
+          </span>
         </motion.div>
 
         {/* Main Grid */}
@@ -362,7 +384,7 @@ export default function Hero() {
               opacity: { duration: 0.5 },
               y: { duration: 0.85, times: [0, 0.45, 0.55, 0.7, 0.85, 1] },
             }}
-            className="manga-panel group flex flex-col justify-between overflow-hidden lg:col-span-5 min-h-[460px] hover:border-blood/70 transition-colors"
+            className="manga-panel flex flex-col justify-between overflow-hidden lg:col-span-5 min-h-[460px] hover:border-blood/70 transition-colors"
           >
             {/* Panel Header */}
             <div className="relative z-20 flex items-center justify-between border-b border-iron bg-obsidian px-4 py-2.5 font-mono text-[10px] tracking-[0.22em] text-ash">
