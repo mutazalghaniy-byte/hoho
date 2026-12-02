@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import MainLayout from "./layouts/MainLayout";
 import Hero from "./components/Hero";
@@ -12,7 +12,6 @@ import PageLoader from "./components/PageLoader";
 import ScrollReveal from "./components/ScrollReveal";
 import "./index.css";
 
-// Mengatur perpindahan scroll otomatis saat pindah halaman (/about, /education, /contact <-> /) atau klik anchor (/#projects, dll.)
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
@@ -33,7 +32,7 @@ function ScrollManager() {
   return null;
 }
 
-// Halaman Utama (/) dengan Animasi Scroll Dua Arah (Tanpa Komponen Contact)
+// Halaman Utama (/) tanpa komponen Contact
 function HomePage() {
   return (
     <MainLayout>
@@ -54,14 +53,12 @@ function HomePage() {
   );
 }
 
-// Wrapper Animasi Transisi & Loading Antar Rute
 function AnimatedRoutes() {
   const location = useLocation();
   const [isPageLoading, setIsPageLoading] = useState(false);
   const isFirstRender = useRef(true);
 
   useEffect(() => {
-    // Jangan jalankan loader saat website pertama kali dimuat, hanya saat berpindah halaman
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
@@ -93,6 +90,7 @@ function AnimatedRoutes() {
             <Route path="/education" element={<EducationPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/contack" element={<ContactPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.div>
       </AnimatePresence>
