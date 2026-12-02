@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
+import RelicIdentityCard from "./RelicIdentityCard";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -394,6 +395,31 @@ export default function About() {
               </motion.div>
             </motion.div>
           </motion.div>
+        </motion.div>
+
+        {/* Collector Relic Inspector Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-20 border-t border-iron pt-14"
+        >
+          <div className="mb-10 flex flex-col items-center text-center">
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-blood">
+              <Sparkles size={12} />
+              ARCHIVE ARTIFACT // INTERACTIVE DOSSIER
+            </span>
+            <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-wide text-bone uppercase">
+              STRUGGLER <span className="text-blood">RELIC CARD</span>
+            </h3>
+            <p className="mt-2 max-w-md font-heading italic text-base sm:text-lg text-ash">
+              Gerakkan kursor untuk memantulkan kilau holografik atau klik kartu
+              untuk memeriksa spesifikasi di sisi belakang.
+            </p>
+          </div>
+
+          <RelicIdentityCard />
         </motion.div>
       </div>
     </section>
