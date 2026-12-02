@@ -12,6 +12,7 @@ import PageLoader from "./components/PageLoader";
 import ScrollReveal from "./components/ScrollReveal";
 import TacticalCursor from "./components/TacticalCursor";
 import EclipseMode from "./components/EclipseMode";
+import ChapterMinimap from "./components/ChapterMinimap";
 import "./index.css";
 
 function ScrollManager() {
@@ -38,6 +39,7 @@ function ScrollManager() {
 function HomePage() {
   return (
     <MainLayout>
+      <ChapterMinimap />
       <div className="space-y-8 md:space-y-12 pb-16 overflow-x-clip">
         <ScrollReveal direction="up" amount={0.15}>
           <Hero />
