@@ -13,6 +13,7 @@ import ScrollReveal from "./components/ScrollReveal";
 import TacticalCursor from "./components/TacticalCursor";
 import EclipseMode from "./components/EclipseMode";
 import ChapterMinimap from "./components/ChapterMinimap";
+import ForgeAudio from "./components/ForgeAudio";
 import "./index.css";
 
 function ScrollManager() {
@@ -107,6 +108,7 @@ export default function App() {
     <BrowserRouter>
       <TacticalCursor />
       <EclipseMode />
+      <ForgeAudio />
       <ScrollManager />
       <AnimatedRoutes />
     </BrowserRouter>
