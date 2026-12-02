@@ -10,6 +10,7 @@ import EducationPage from "./pages/EducationPage";
 import ContactPage from "./pages/ContactPage";
 import PageLoader from "./components/PageLoader";
 import ScrollReveal from "./components/ScrollReveal";
+import TacticalCursor from "./components/TacticalCursor";
 import "./index.css";
 
 function ScrollManager() {
@@ -101,6 +102,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
+      <TacticalCursor />
       <ScrollManager />
       <AnimatedRoutes />
     </BrowserRouter>

@@ -1,4 +1,3 @@
-
 /* ========================================
    DESIGN SYSTEM
 ======================================== */
@@ -1368,6 +1367,25 @@ a:focus-visible {
 
   .about-signature {
     flex-wrap: wrap;
+  }
+}
+
+/* ========================================
+   CUSTOM TACTICAL CURSOR (DESKTOP ONLY)
+======================================== */
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none !important;
+  }
+
+  input,
+  textarea,
+  select {
+    cursor: text !important;
   }
 }
 
