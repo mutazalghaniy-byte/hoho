@@ -11,6 +11,7 @@ import ContactPage from "./pages/ContactPage";
 import PageLoader from "./components/PageLoader";
 import ScrollReveal from "./components/ScrollReveal";
 import TacticalCursor from "./components/TacticalCursor";
+import EclipseMode from "./components/EclipseMode";
 import "./index.css";
 
 function ScrollManager() {
@@ -103,6 +104,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <TacticalCursor />
+      <EclipseMode />
       <ScrollManager />
       <AnimatedRoutes />
     </BrowserRouter>

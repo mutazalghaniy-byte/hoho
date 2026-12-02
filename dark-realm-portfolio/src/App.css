@@ -1390,6 +1390,42 @@ a:focus-visible {
 }
 
 /* ========================================
+   BERSERK ECLIPSE OVERDRIVE MODE
+======================================== */
+
+html.eclipse-active {
+  --blood: #ff2438;
+  --obsidian: #070304;
+  --charcoal: #14080a;
+  --iron: #47141a;
+}
+
+html.eclipse-active .skill-card,
+html.eclipse-active .project-card,
+html.eclipse-active .manga-panel {
+  border-color: rgba(255, 42, 60, 0.35);
+  box-shadow: 0 0 28px rgba(163, 19, 32, 0.16);
+}
+
+html.eclipse-active .skill-card:hover,
+html.eclipse-active .project-card:hover {
+  border-color: #ff2a3c;
+  box-shadow: 0 0 38px rgba(255, 36, 56, 0.35);
+}
+
+html.eclipse-active .navbar {
+  background: rgba(12, 4, 6, 0.92);
+  border-bottom-color: rgba(255, 42, 60, 0.3);
+}
+
+html.eclipse-active .eclipse {
+  box-shadow:
+    0 0 110px rgba(255, 36, 56, 0.45),
+    inset -40px -30px 80px #000,
+    inset 10px 10px 35px rgba(255, 42, 60, 0.25);
+}
+
+/* ========================================
    REDUCED MOTION
 ======================================== */
 
