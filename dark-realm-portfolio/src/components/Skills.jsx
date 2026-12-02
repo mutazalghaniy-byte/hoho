@@ -6,7 +6,16 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { Code2, Film, Cpu, Flame, Sparkles, RotateCcw } from "lucide-react";
+import {
+  Code2,
+  Film,
+  Cpu,
+  Flame,
+  Sparkles,
+  RotateCcw,
+  Crosshair,
+  ShieldAlert,
+} from "lucide-react";
 
 // Ikon Logo Kustom SVG untuk tiap Bahasa & Software Editing
 function SkillLogoIcon({ name }) {
@@ -95,9 +104,17 @@ function SkillLogoIcon({ name }) {
   }
 }
 
+const ARSENAL_FILTERS = [
+  { id: "ALL", label: "ALL ARSENAL (03)" },
+  { id: "CODE", label: "LANGUAGES // 01" },
+  { id: "VISUAL", label: "EDITING & UI // 02" },
+  { id: "ARCH", label: "ARCHITECTURE // 03" },
+];
+
 const forgedArsenal = [
   {
     id: "01",
+    category: "CODE",
     code: "SYS // LOW-LEVEL & CORE",
     icon: Code2,
     title: "PROGRAMMING LANGUAGES",
@@ -105,16 +122,19 @@ const forgedArsenal = [
     description:
       "Mastering memory-level precision with C and C++, versatile scripting in Python, object-oriented architecture in Java, and declarative UI composition with JSX.",
     mastery: "92%",
+    masteryNum: 92,
+    combatRole: "SYSTEMS & LOGIC ENGINE",
     arsenal: [
-      { name: "C", tag: "SYSTEMS" },
-      { name: "C++", tag: "ENGINE" },
-      { name: "PYTHON", tag: "SCRIPTING" },
-      { name: "JSX", tag: "REACT UI" },
-      { name: "JAVA", tag: "OOP CORE" },
+      { name: "C", tag: "SYSTEMS", level: "90%" },
+      { name: "C++", tag: "ENGINE", level: "88%" },
+      { name: "PYTHON", tag: "SCRIPTING", level: "93%" },
+      { name: "JSX", tag: "REACT UI", level: "95%" },
+      { name: "JAVA", tag: "OOP CORE", level: "89%" },
     ],
   },
   {
     id: "02",
+    category: "VISUAL",
     code: "VIS // MOTION & DESIGN",
     icon: Film,
     title: "VISUAL EDITING & UI",
@@ -122,15 +142,18 @@ const forgedArsenal = [
     description:
       "Crafting high-impact video edits, keyframe motion graphics, brutalist interface prototypes, and editorial visual assets across mobile and desktop suites.",
     mastery: "95%",
+    masteryNum: 95,
+    combatRole: "KINETIC VFX & INTERFACE",
     arsenal: [
-      { name: "CAPCUT", tag: "VIDEO CUT" },
-      { name: "ALIGHT MOTION", tag: "KEYFRAME VFX" },
-      { name: "FIGMA", tag: "UI / UX" },
-      { name: "CANVA", tag: "EDITORIAL" },
+      { name: "CAPCUT", tag: "VIDEO CUT", level: "96%" },
+      { name: "ALIGHT MOTION", tag: "KEYFRAME VFX", level: "94%" },
+      { name: "FIGMA", tag: "UI / UX", level: "92%" },
+      { name: "CANVA", tag: "EDITORIAL", level: "95%" },
     ],
   },
   {
     id: "03",
+    category: "ARCH",
     code: "ARC // FRONTEND CRAFT",
     icon: Cpu,
     title: "DARK REALM ARCHITECTURE",
@@ -138,11 +161,13 @@ const forgedArsenal = [
     description:
       "Combining clean component engineering, responsive grid discipline, and tactile micro-interactions built to endure across every screen.",
     mastery: "90%",
+    masteryNum: 90,
+    combatRole: "SPA & MOTION PHYSICS",
     arsenal: [
-      { name: "REACT", tag: "SPA" },
-      { name: "TAILWIND CSS", tag: "STYLING" },
-      { name: "FRAMER MOTION", tag: "PHYSICS" },
-      { name: "GIT", tag: "VERSION" },
+      { name: "REACT", tag: "SPA", level: "93%" },
+      { name: "TAILWIND CSS", tag: "STYLING", level: "95%" },
+      { name: "FRAMER MOTION", tag: "PHYSICS", level: "89%" },
+      { name: "GIT", tag: "VERSION", level: "88%" },
     ],
   },
 ];
@@ -170,7 +195,7 @@ const headerWords = ["WEAPONS", "OF", "THE", "CRAFT"];
 const subtitleFullText =
   "A forged toolkit of programming languages & visual editing suites.";
 
-function ArsenalCard({ skill, index }) {
+function ArsenalCard({ skill, index, isSelected, onSelect }) {
   const cardRef = useRef(null);
   const [isActivated, setIsActivated] = useState(false);
 
@@ -195,6 +220,11 @@ function ArsenalCard({ skill, index }) {
     mouseY.set(0);
   };
 
+  const handleCardClick = () => {
+    setIsActivated((prev) => !prev);
+    onSelect(skill);
+  };
+
   const IconComponent = skill.icon;
 
   // Duplikasi item agar animasi logo looping mulus tanpa putus
@@ -202,8 +232,10 @@ function ArsenalCard({ skill, index }) {
 
   return (
     <motion.article
+      layout
       ref={cardRef}
-      onClick={() => setIsActivated((prev) => !prev)}
+      onClick={handleCardClick}
+      onMouseEnter={() => onSelect(skill)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -213,15 +245,16 @@ function ArsenalCard({ skill, index }) {
       }}
       initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
-        delay: index * 0.14,
-        duration: 0.6,
+        delay: index * 0.1,
+        duration: 0.5,
         ease: [0.16, 1, 0.3, 1],
       }}
       title="Klik kartu untuk melihat animasi looping logo skill"
       className={`manga-panel group relative flex min-h-[430px] cursor-pointer flex-col justify-between overflow-hidden border p-7 sm:p-8 transition-colors duration-300 select-none ${
-        isActivated
+        isActivated || isSelected
           ? "border-[#ff2a3c] bg-[#0a0607] shadow-[0_0_35px_rgba(163,19,32,0.38)]"
           : "border-iron bg-obsidian hover:border-blood"
       }`}
@@ -229,7 +262,7 @@ function ArsenalCard({ skill, index }) {
       {/* Top Crimson Hover Slash */}
       <span
         className={`pointer-events-none absolute top-0 left-0 h-[2.5px] bg-gradient-to-r from-blood via-[#ff2a3c] to-transparent shadow-[0_0_12px_#A31320] transition-all duration-500 ${
-          isActivated ? "w-full" : "w-0 group-hover:w-full"
+          isActivated || isSelected ? "w-full" : "w-0 group-hover:w-full"
         }`}
       />
 
@@ -400,6 +433,8 @@ function ArsenalCard({ skill, index }) {
 
 export default function Skills() {
   const [typedSubtitle, setTypedSubtitle] = useState("");
+  const [activeFilter, setActiveFilter] = useState("ALL");
+  const [inspectedSkill, setInspectedSkill] = useState(forgedArsenal[0]);
 
   // Efek Ketik (Typewriter) untuk Subjudul Section
   useEffect(() => {
@@ -413,6 +448,22 @@ export default function Skills() {
     }, 34);
     return () => clearInterval(interval);
   }, []);
+
+  const visibleArsenal =
+    activeFilter === "ALL"
+      ? forgedArsenal
+      : forgedArsenal.filter((item) => item.category === activeFilter);
+
+  const handleFilterChange = (filterId) => {
+    setActiveFilter(filterId);
+    const matched =
+      filterId === "ALL"
+        ? forgedArsenal
+        : forgedArsenal.filter((item) => item.category === filterId);
+    if (matched.length > 0 && !matched.some((m) => m.id === inspectedSkill.id)) {
+      setInspectedSkill(matched[0]);
+    }
+  };
 
   return (
     <section
@@ -428,57 +479,86 @@ export default function Skills() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 md:px-14">
-        {/* Section Title dengan Animasi Teks Tebasan & Typewriter */}
-        <div className="mb-12">
-          <motion.span
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.25em] text-blood"
-          >
-            <span className="h-1.5 w-1.5 bg-blood animate-ping" />
-            CHAPTER 02 // THE ARSENAL
-          </motion.span>
+        {/* Section Title + Interactive Filter Tabs */}
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <motion.span
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.25em] text-blood"
+            >
+              <span className="h-1.5 w-1.5 bg-blood animate-ping" />
+              CHAPTER 02 // THE ARSENAL
+            </motion.span>
 
-          {/* Judul Utama Muncul per Kata + Glow Berdenyut */}
-          <h2 className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-bone uppercase">
-            {headerWords.map((word, idx) => (
-              <span key={word + idx} className="inline-block overflow-hidden">
-                <motion.span
-                  initial={{ y: "105%", opacity: 0 }}
-                  whileInView={{ y: "0%", opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    delay: 0.08 + idx * 0.09,
-                    duration: 0.55,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`inline-block ${
-                    word === "CRAFT"
-                      ? "text-blood drop-shadow-[0_0_22px_rgba(163,19,32,0.75)]"
-                      : ""
+            {/* Judul Utama Muncul per Kata */}
+            <h2 className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-bone uppercase">
+              {headerWords.map((word, idx) => (
+                <span key={word + idx} className="inline-block overflow-hidden">
+                  <motion.span
+                    initial={{ y: "105%", opacity: 0 }}
+                    whileInView={{ y: "0%", opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      delay: 0.08 + idx * 0.09,
+                      duration: 0.55,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`inline-block ${
+                      word === "CRAFT"
+                        ? "text-blood drop-shadow-[0_0_22px_rgba(163,19,32,0.75)]"
+                        : ""
+                    }`}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+            </h2>
+
+            {/* Subjudul dengan Efek Ketik + Kursor Merah */}
+            <p className="mt-2 min-h-[1.8rem] font-heading italic text-lg sm:text-xl text-ash">
+              {typedSubtitle}
+              <motion.span
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 0.75, repeat: Infinity, ease: "linear" }}
+                className="ml-1 inline-block h-4 w-[2px] translate-y-0.5 bg-[#ff2a3c]"
+              />
+            </p>
+          </div>
+
+          {/* Filter Kategori Arsenal */}
+          <div
+            role="tablist"
+            aria-label="Filter kategori senjata"
+            className="flex flex-wrap gap-2"
+          >
+            {ARSENAL_FILTERS.map((tab) => {
+              const active = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleFilterChange(tab.id)}
+                  className={`cursor-pointer border px-3.5 py-2 font-mono text-[10px] tracking-[0.18em] transition-all duration-300 ${
+                    active
+                      ? "border-[#ff2a3c] bg-blood/25 text-bone shadow-[0_0_20px_rgba(163,19,32,0.45)]"
+                      : "border-iron bg-obsidian/90 text-ash hover:border-blood/60 hover:text-bone"
                   }`}
                 >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </h2>
-
-          {/* Subjudul dengan Efek Ketik + Kursor Merah */}
-          <p className="mt-2 min-h-[1.8rem] font-heading italic text-lg sm:text-xl text-ash">
-            {typedSubtitle}
-            <motion.span
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.75, repeat: Infinity, ease: "linear" }}
-              className="ml-1 inline-block h-4 w-[2px] translate-y-0.5 bg-[#ff2a3c]"
-            />
-          </p>
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Dual-Direction Kinetic Skill Ticker */}
-        <div className="mb-12 space-y-2.5 border-y border-iron bg-obsidian/90 py-3.5 overflow-hidden select-none">
+        <div className="mb-10 space-y-2.5 border-y border-iron bg-obsidian/90 py-3.5 overflow-hidden select-none">
           <div className="flex overflow-hidden">
             <motion.div
               animate={{ x: ["0%", "-50%"] }}
@@ -516,12 +596,78 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* 3-Column Interactive Arsenal Grid */}
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
-          {forgedArsenal.map((skill, index) => (
-            <ArsenalCard key={skill.id} skill={skill} index={index} />
-          ))}
+        {/* Tactical Weapon Telemetry Strip (Sinkron dengan kartu yang di-hover / diklik) */}
+        <div className="mb-8 border border-[#ff2a3c]/50 bg-obsidian/95 p-5 sm:p-6 shadow-[0_0_30px_rgba(0,0,0,0.65)]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={inspectedSkill.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22 }}
+              className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"
+            >
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-blood">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Crosshair size={12} />
+                    TELEMETRY LOCK // {inspectedSkill.id}
+                  </span>
+                  <span className="text-iron">|</span>
+                  <span className="text-ash">{inspectedSkill.combatRole}</span>
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-bone">
+                  {inspectedSkill.title}{" "}
+                  <span className="font-mono text-sm text-[#ff2a3c]">
+                    [{inspectedSkill.mastery}]
+                  </span>
+                </h3>
+              </div>
+
+              {/* Rincian Bar Penguasaan Per-Relic */}
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+                {inspectedSkill.arsenal.map((relic) => (
+                  <div
+                    key={relic.name}
+                    className="flex items-center gap-2.5 border border-iron bg-charcoal/80 px-3 py-2"
+                  >
+                    <ShieldAlert size={12} className="shrink-0 text-blood" />
+                    <div>
+                      <span className="block font-mono text-[10px] font-bold tracking-[0.14em] text-bone">
+                        {relic.name}
+                      </span>
+                      <span className="block font-mono text-[9px] text-[#ff2a3c]">
+                        SYNC {relic.level}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
+
+        {/* Interactive Arsenal Grid */}
+        <motion.div
+          layout
+          className={`grid grid-cols-1 gap-7 ${
+            visibleArsenal.length === 1
+              ? "lg:grid-cols-1 max-w-2xl mx-auto"
+              : "lg:grid-cols-3"
+          }`}
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleArsenal.map((skill, index) => (
+              <ArsenalCard
+                key={skill.id}
+                skill={skill}
+                index={index}
+                isSelected={inspectedSkill.id === skill.id}
+                onSelect={setInspectedSkill}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
