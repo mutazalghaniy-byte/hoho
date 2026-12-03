@@ -8,16 +8,178 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  Activity,
 } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 import { mountainJourneyData } from "../data/journey";
 import { staggerContainer, panelReveal } from "../animations/variants";
 
+function SummitTelemetryGraph({ profile = [], mountainId }) {
+  const [activeIndex, setActiveIndex] = useState(profile.length - 1);
+
+  if (!profile.length) return null;
+
+  const width = 460;
+  const height = 112;
+  const padX = 28;
+  const padTop = 22;
+  const padBottom = 26;
+
+  const minMasl = Math.min(...profile.map((p) => p.masl)) - 150;
+  const maxMasl = Math.max(...profile.map((p) => p.masl)) + 120;
+
+  const points = profile.map((point, idx) => {
+    const x =
+      padX + (idx / Math.max(profile.length - 1, 1)) * (width - padX * 2);
+    const ratio = (point.masl - minMasl) / Math.max(maxMasl - minMasl, 1);
+    const y = height - padBottom - ratio * (height - padTop - padBottom);
+    return { ...point, x, y };
+  });
+
+  const linePath = points
+    .map(
+      (pt, i) => `${i === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`
+    )
+    .join(" ");
+
+  const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(
+    1
+  )} ${height - padBottom} L ${points[0].x.toFixed(1)} ${height - padBottom} Z`;
+
+  const selectedPoint = points[activeIndex] || points[points.length - 1];
+  const gradientId = `summit-area-${mountainId}`;
+
+  return (
+    <div className="mb-6 border border-iron bg-[#070606] p-3.5">
+      {/* Header Telemetry */}
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-iron/80 pb-2 font-mono text-[10px] tracking-[0.2em]">
+        <span className="inline-flex items-center gap-1.5 text-blood font-bold">
+          <Activity size={12} className="animate-pulse" />
+          ELEVATION TELEMETRY
+        </span>
+        <span className="text-bone">
+          {selectedPoint.name} —{" "}
+          <strong className="text-[#ff2a3c]">{selectedPoint.masl} MDPL</strong>
+        </span>
+      </div>
+
+      {/* SVG Elevation Line & Interactive Waypoints */}
+      <div className="relative w-full overflow-hidden">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="h-28 w-full overflow-visible select-none"
+        >
+          <defs>
+            <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ff2a3c" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#A31320" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          {/* Garis Grid Horizontal */}
+          {[0.25, 0.55, 0.85].map((step, i) => (
+            <line
+              key={i}
+              x1={padX}
+              y1={height * step}
+              x2={width - padX}
+              y2={height * step}
+              stroke="#292929"
+              strokeWidth="1"
+              strokeDasharray="3 4"
+            />
+          ))}
+
+          {/* Area Gradasi Merah di Bawah Kurva */}
+          <path d={areaPath} fill={`url(#${gradientId})`} />
+
+          {/* Garis Profil Elevasi */}
+          <motion.path
+            d={linePath}
+            fill="none"
+            stroke="#ff2a3c"
+            strokeWidth="2.2"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.1, ease: "easeOut" }}
+            style={{ filter: "drop-shadow(0 0 8px rgba(255,42,60,0.75))" }}
+          />
+
+          {/* Garis Vertikal Penanda Titik Aktif */}
+          <line
+            x1={selectedPoint.x}
+            y1={selectedPoint.y}
+            x2={selectedPoint.x}
+            y2={height - padBottom}
+            stroke="#ff2a3c"
+            strokeWidth="1"
+            strokeDasharray="2 2"
+            opacity="0.8"
+          />
+
+          {/* Titik Pos Pendakian Interaktif */}
+          {points.map((pt, idx) => {
+            const isSelected = idx === activeIndex;
+            return (
+              <g
+                key={pt.code}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => setActiveIndex(idx)}
+                className="cursor-pointer"
+              >
+                <circle cx={pt.x} cy={pt.y} r="14" fill="transparent" />
+
+                {isSelected && (
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="8"
+                    fill="none"
+                    stroke="#ff2a3c"
+                    strokeWidth="1.2"
+                    opacity="0.75"
+                  />
+                )}
+
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r={isSelected ? 4.5 : 3.2}
+                  fill={isSelected ? "#ff2a3c" : "#090909"}
+                  stroke={isSelected ? "#E8E2D6" : "#ff2a3c"}
+                  strokeWidth="1.8"
+                />
+
+                <text
+                  x={pt.x}
+                  y={height - 7}
+                  textAnchor="middle"
+                  className={`font-mono text-[9px] tracking-widest ${
+                    isSelected ? "fill-[#ff2a3c] font-bold" : "fill-[#77716B]"
+                  }`}
+                >
+                  {pt.code}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Deskripsi Medan Titik Pos Terpilih */}
+      <p className="mt-1 border-t border-iron/60 pt-2 font-mono text-[10px] leading-relaxed text-ash">
+        <span className="text-blood mr-1.5">&gt;</span>
+        {selectedPoint.note}
+      </p>
+    </div>
+  );
+}
+
 function MountainCard({ journey, index, onOpenModal }) {
   const [loopIndex, setLoopIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Menggabungkan coverImage + gallery agar semua foto ikut berputar otomatis
   const slides = journey.gallery?.length
     ? journey.gallery
     : [{ src: journey.coverImage, caption: journey.title }];
@@ -44,7 +206,7 @@ function MountainCard({ journey, index, onOpenModal }) {
       {/* Frame Foto Utama dengan Auto-Looping Slideshow */}
       <div
         onClick={() => onOpenModal(journey, loopIndex)}
-        className={`relative min-h-[320px] lg:col-span-6 bg-obsidian overflow-hidden cursor-pointer border-b lg:border-b-0 border-iron ${
+        className={`relative min-h-[340px] lg:col-span-6 bg-obsidian overflow-hidden cursor-pointer border-b lg:border-b-0 border-iron ${
           index % 2 === 1 ? "lg:order-2 lg:border-l" : "lg:border-r"
         }`}
       >
@@ -122,7 +284,7 @@ function MountainCard({ journey, index, onOpenModal }) {
         </div>
       </div>
 
-      {/* Detail Ekspedisi Gunung */}
+      {/* Detail Ekspedisi Gunung + Grafik Elevasi Interaktif */}
       <div
         className={`flex flex-col justify-between p-8 md:p-10 lg:col-span-6 ${
           index % 2 === 1 ? "lg:order-1" : ""
@@ -133,17 +295,23 @@ function MountainCard({ journey, index, onOpenModal }) {
             {journey.chapter}
           </span>
 
-          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-bone mb-4">
+          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-bone mb-3">
             {journey.title}
           </h3>
 
-          <p className="font-heading italic text-xl text-bone/90 mb-4">
+          <p className="font-heading italic text-lg sm:text-xl text-bone/90 mb-3">
             {journey.summary}
           </p>
 
-          <p className="text-sm leading-relaxed text-ash mb-6">
+          <p className="text-sm leading-relaxed text-ash mb-5">
             {journey.details}
           </p>
+
+          {/* Grafik Telemetry Elevasi Gunung */}
+          <SummitTelemetryGraph
+            profile={journey.elevationProfile}
+            mountainId={journey.id}
+          />
 
           {/* Mini Thumbnail Strip untuk Foto */}
           <div className="mb-6 grid grid-cols-3 gap-2.5">

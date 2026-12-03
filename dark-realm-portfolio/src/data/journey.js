@@ -26,6 +26,38 @@ export const mountainJourneyData = [
         caption: "JEJAK PENDAKIAN // SEA OF CLOUDS",
       },
     ],
+    elevationProfile: [
+      {
+        code: "BC",
+        name: "BASECAMP",
+        masl: 1450,
+        note: "Persiapan logistik, aklimatisasi suhu, dan briefing jalur.",
+      },
+      {
+        code: "P1",
+        name: "POS 1 // LEMBAH",
+        masl: 1920,
+        note: "Jalur hutan pinus rapat dengan tanjakan tanah lembap.",
+      },
+      {
+        code: "P2",
+        name: "POS 2 // HUTAN",
+        masl: 2380,
+        note: "Kemiringan meningkat tajam sebelum keluar batas vegetasi.",
+      },
+      {
+        code: "SB",
+        name: "SABANA 1 & 2",
+        masl: 2860,
+        note: "Padang rumput terbuka luas, area camp & angin pegunungan.",
+      },
+      {
+        code: "TOP",
+        name: "PUNCAK TRIANGGULASI",
+        masl: 3142,
+        note: "Titik tertinggi Merbabu dengan panorama lautan awan 360°.",
+      },
+    ],
     highlights: ["3.142 MDPL", "KENTENG SONGO", "SABANA RIDGE", "SOLO / TEAM"],
     role: "SUMMIT EXPEDITION // MERBABU",
   },
@@ -54,6 +86,38 @@ export const mountainJourneyData = [
       {
         src: "/images/sumbing-3.jpg",
         caption: "KAWAH & PUNGGUNGAN SUMBING",
+      },
+    ],
+    elevationProfile: [
+      {
+        code: "BC",
+        name: "BASECAMP",
+        masl: 1520,
+        note: "Start pendakian melewati ladang warga di kaki Gunung Sumbing.",
+      },
+      {
+        code: "P1",
+        name: "POS 1 // MALIM",
+        masl: 2050,
+        note: "Pemanasan jalur hutan sebelum memasuki tanjakan terjal.",
+      },
+      {
+        code: "P3",
+        name: "POS 3 // CAMP",
+        masl: 2680,
+        note: "Pos peristirahatan malam sebelum summit attack dini hari.",
+      },
+      {
+        code: "WT",
+        name: "WATU KOTAK",
+        masl: 3090,
+        note: "Medan berbatu curam dengan hembusan angin kencang.",
+      },
+      {
+        code: "TOP",
+        name: "PUNCAK SEJATI",
+        masl: 3371,
+        note: "Puncak tertinggi Sumbing berhadapan langsung dengan Sindoro.",
       },
     ],
     highlights: ["3.371 MDPL", "PUNCAK SEJATI", "RIDGE CLIMB", "ENDURANCE"],
