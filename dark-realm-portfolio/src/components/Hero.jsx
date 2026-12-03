@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowDownRight, Sparkles, Radio } from "lucide-react";
+import { ArrowDownRight, Sparkles, Radio, RotateCw } from "lucide-react";
 import { staggerContainer, inkFade } from "../animations/variants";
 
 const risingEmbers = [
@@ -31,6 +31,9 @@ const quoteFullText =
 
 export default function Hero() {
   const panelRef = useRef(null);
+
+  // State untuk membalik Kartu Tarot (Depan: Pedang 3D, Belakang: Foto Anda)
+  const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   // State untuk Typewriter Role (Mengetik & Menghapus Bergantian)
   const [roleIndex, setRoleIndex] = useState(0);
@@ -105,7 +108,7 @@ export default function Hero() {
   const smoothX = useSpring(mouseX, { stiffness: 150, damping: 20 });
   const smoothY = useSpring(mouseY, { stiffness: 150, damping: 20 });
 
-  // Efek 3D Parallax & Tilt Pedang Dragon Slayer
+  // Efek 3D Parallax & Tilt Pedang Dragon Slayer (Sisi Depan)
   const eclipseX = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
   const eclipseY = useTransform(smoothY, [-0.5, 0.5], [-16, 16]);
   const swordX = useTransform(smoothX, [-0.5, 0.5], [22, -22]);
@@ -117,7 +120,7 @@ export default function Hero() {
   const panelRotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
 
   const handlePanelMouseMove = (e) => {
-    if (!panelRef.current) return;
+    if (!panelRef.current || isCardFlipped) return;
     const rect = panelRef.current.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width - 0.5;
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
@@ -128,6 +131,12 @@ export default function Hero() {
   const handlePanelMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+  };
+
+  const handleFlipCard = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+    setIsCardFlipped((prev) => !prev);
   };
 
   const titleLine1 = "FORGING IN".split("");
@@ -192,7 +201,7 @@ export default function Hero() {
           {/* Left Column: Animated Typography & CTA */}
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
-              {/* 1. TYPEWRITER BADGE (Mengetik Role Bergantian) */}
+              {/* 1. TYPEWRITER BADGE */}
               <motion.div
                 variants={inkFade}
                 className="mb-6 inline-flex min-h-[34px] items-center gap-2.5 border border-iron bg-charcoal px-3.5 py-1.5 font-mono text-[11px] tracking-[0.2em] text-bone shadow-[0_0_20px_rgba(163,19,32,0.18)]"
@@ -283,7 +292,7 @@ export default function Hero() {
                 </span>
               </h1>
 
-              {/* 3. TYPEWRITER QUOTE (Kutipan Diketik Huruf demi Huruf) */}
+              {/* 3. TYPEWRITER QUOTE */}
               <motion.p
                 initial={{ opacity: 0, borderColor: "rgba(163,19,32,0)" }}
                 animate={{ opacity: 1, borderColor: "#A31320" }}
@@ -327,7 +336,7 @@ export default function Hero() {
                 className="flex flex-wrap items-center gap-4"
               >
                 <a
-                  href="#projects"
+                  href="#mountain"
                   className="group relative inline-flex items-center gap-3 overflow-hidden border border-blood bg-blood px-6 py-3.5 font-mono text-xs font-bold tracking-[0.2em] text-bone transition-all hover:bg-transparent hover:shadow-[0_0_32px_rgba(163,19,32,0.65)]"
                 >
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-500 group-hover:translate-x-full" />
@@ -365,393 +374,463 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: 3D Dragon Slayer Sword + Crimson Magic, Lightning & Smoke */}
-          <motion.div
-            ref={panelRef}
-            onMouseMove={handlePanelMouseMove}
-            onMouseLeave={handlePanelMouseLeave}
-            style={{
-              rotateX: panelRotateX,
-              rotateY: panelRotateY,
-              transformPerspective: 1100,
-            }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{
-              opacity: 1,
-              y: [30, 0, 10, -4, 2, 0],
-            }}
-            transition={{
-              opacity: { duration: 0.5 },
-              y: { duration: 0.85, times: [0, 0.45, 0.55, 0.7, 0.85, 1] },
-            }}
-            className="manga-panel flex flex-col justify-between overflow-hidden lg:col-span-5 min-h-[460px] hover:border-blood/70 transition-colors"
-          >
-            {/* Panel Header */}
-            <div className="relative z-20 flex items-center justify-between border-b border-iron bg-obsidian px-4 py-2.5 font-mono text-[10px] tracking-[0.22em] text-ash">
-              <span>PLATE 00 // DRAGON SLAYER</span>
-              <span className="text-blood font-bold">CURSED IRON</span>
-            </div>
-
-            {/* Artwork Container */}
-            <div className="relative flex-1 flex items-center justify-center bg-[#060505] overflow-hidden [perspective:1200px]">
-              <img
-                src="/images/hero-manga.jpg"
-                alt="Dark fantasy manga illustration"
-                className="absolute inset-0 h-full w-full object-cover opacity-45 grayscale contrast-125 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
-
-              <div className="absolute inset-0 manga-screentone opacity-40 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/80 pointer-events-none" />
-
-              {/* 1. ASAP & KABUT MERAH BERGERAK DI SEKELILING PEDANG */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                {crimsonSmokePlumes.map((smoke) => (
-                  <motion.div
-                    key={smoke.id}
-                    style={{ width: smoke.size, height: smoke.size }}
-                    animate={{
-                      x: [smoke.x, smoke.x + 28, smoke.x - 20, smoke.x],
-                      y: [smoke.y + 30, smoke.y - 45, smoke.y - 80],
-                      scale: [0.85, 1.35, 1.6],
-                      opacity: [0.15, 0.5, 0],
-                    }}
-                    transition={{
-                      duration: smoke.duration,
-                      delay: smoke.delay,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="absolute rounded-full bg-radial from-[#ff1e32]/45 via-[#A31320]/25 to-transparent blur-2xl mix-blend-screen"
-                  />
-                ))}
-              </div>
-
-              {/* 2. PARTIKEL BARA API MERAH MELAYANG NAIK */}
-              <div
-                className="pointer-events-none absolute inset-0 overflow-hidden"
-                aria-hidden="true"
-              >
-                {risingEmbers.map((ember) => (
-                  <motion.span
-                    key={ember.id}
-                    style={{
-                      left: ember.left,
-                      width: ember.size,
-                      height: ember.size,
-                    }}
-                    animate={{
-                      y: [390, -40],
-                      x: [0, 14, -12, 8],
-                      opacity: [0, 1, 0.8, 0],
-                    }}
-                    transition={{
-                      duration: ember.duration,
-                      delay: ember.delay,
-                      repeat: Infinity,
-                      ease: "easeOut",
-                    }}
-                    className="absolute bottom-0 rounded-full bg-[#ff2a3c] shadow-[0_0_10px_#ff1e32]"
-                  />
-                ))}
-              </div>
-
-              {/* Brutalist Print Registration Marks (+) */}
-              <span className="pointer-events-none absolute top-3 left-3 font-mono text-xs text-ash/50">+</span>
-              <span className="pointer-events-none absolute top-3 right-3 font-mono text-xs text-ash/50">+</span>
-              <span className="pointer-events-none absolute bottom-3 left-3 font-mono text-xs text-ash/50">+</span>
-              <span className="pointer-events-none absolute bottom-3 right-3 font-mono text-xs text-ash/50">+</span>
-
-              {/* 3. LINGKARAN SIHIR MERAH (ARCANE RUNE MAGIC CIRCLE) */}
+          {/* Right Column: KARTU TAROT FLIP (DEPAN: PEDANG 3D | BELAKANG: FOTO PROFIL TAROT) */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <motion.div
+              ref={panelRef}
+              onMouseMove={handlePanelMouseMove}
+              onMouseLeave={handlePanelMouseLeave}
+              onClick={handleFlipCard}
+              style={{
+                rotateX: isCardFlipped ? 0 : panelRotateX,
+                rotateY: isCardFlipped ? 0 : panelRotateY,
+                transformPerspective: 1200,
+              }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{
+                opacity: 1,
+                y: [30, 0, 10, -4, 2, 0],
+              }}
+              transition={{
+                opacity: { duration: 0.5 },
+                y: { duration: 0.85, times: [0, 0.45, 0.55, 0.7, 0.85, 1] },
+              }}
+              title="Klik kartu untuk membalik Tarot (Pedang 3D / Potret)"
+              className="relative w-full max-w-[400px] h-[540px] cursor-pointer select-none [perspective:1600px]"
+            >
+              {/* Inner Rotating Tarot Wrapper */}
               <motion.div
-                style={{ x: eclipseX, y: eclipseY }}
-                className="pointer-events-none absolute flex items-center justify-center"
-              >
-                <motion.div
-                  animate={{ scale: [0.95, 1.15, 0.95], opacity: [0.45, 0.85, 0.45] }}
-                  transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="h-64 w-64 rounded-full bg-[#A31320]/30 blur-2xl"
-                />
-
-                <motion.svg
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-                  viewBox="0 0 240 240"
-                  className="absolute h-72 w-72 text-[#ff1e32]/65 drop-shadow-[0_0_14px_rgba(255,30,50,0.85)]"
-                  fill="none"
-                >
-                  <circle cx="120" cy="120" r="112" stroke="currentColor" strokeWidth="1" strokeDasharray="6 4" />
-                  <circle cx="120" cy="120" r="98" stroke="currentColor" strokeWidth="1.5" />
-                  <polygon points="120,22 205,168 35,168" stroke="currentColor" strokeWidth="1" opacity="0.65" />
-                  <polygon points="120,218 205,72 35,72" stroke="currentColor" strokeWidth="1" opacity="0.65" />
-                  <circle cx="120" cy="120" r="68" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 6" />
-                </motion.svg>
-
-                <motion.div
-                  animate={{ rotate: -360, scale: [1, 1.06, 1] }}
-                  transition={{
-                    rotate: { duration: 16, repeat: Infinity, ease: "linear" },
-                    scale: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-                  }}
-                  className="absolute h-48 w-48 rounded-full border border-[#ff2a3c]/60 shadow-[0_0_30px_rgba(163,19,32,0.7),inset_0_0_25px_rgba(163,19,32,0.55)]"
-                />
-              </motion.div>
-
-              {/* Shockwave saat pedang menghantam */}
-              <motion.div
-                initial={{ scale: 0.3, opacity: 0 }}
-                animate={{ scale: [0.3, 2.4], opacity: [0, 0.95, 0] }}
-                transition={{ delay: 0.42, duration: 0.8, ease: "easeOut" }}
-                className="pointer-events-none absolute h-36 w-36 rounded-full border-2 border-[#ff2a3c] bg-blood/35 blur-[2px]"
-              />
-
-              {/* 4. PEDANG DRAGON SLAYER 3D + PETIR MERAH MENYAMBAR */}
-              <motion.div
-                initial={{ y: -340, scale: 1.25, opacity: 0 }}
-                animate={{ y: 0, scale: 1, opacity: 1 }}
+                animate={{ rotateY: isCardFlipped ? 180 : 0 }}
                 transition={{
-                  delay: 0.18,
-                  duration: 0.34,
+                  duration: 0.85,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                style={{
-                  x: swordX,
-                  y: swordY,
-                  rotateX: swordRotateX,
-                  rotateY: swordRotateY,
-                  rotateZ: swordRotateZ,
-                  transformStyle: "preserve-3d",
-                }}
-                className="relative z-10 flex items-center justify-center"
+                style={{ transformStyle: "preserve-3d" }}
+                className="relative h-full w-full"
               >
-                {/* Petir Merah 1 */}
-                <motion.svg
-                  animate={{
-                    opacity: [0, 1, 0.2, 0.95, 0, 0, 0.85, 0],
-                    scale: [0.96, 1.03, 0.98, 1.02, 1],
-                  }}
-                  transition={{
-                    duration: 2.6,
-                    repeat: Infinity,
-                    repeatDelay: 0.8,
-                    ease: "easeInOut",
-                  }}
-                  viewBox="0 0 180 380"
-                  className="pointer-events-none absolute -inset-4 h-[350px] w-auto drop-shadow-[0_0_12px_#ff1e32]"
-                  fill="none"
+                {/* =========================================================
+                    SISI DEPAN KARTU TAROT (0°): PEDANG DRAGON SLAYER 3D
+                ========================================================= */}
+                <div
+                  style={{ backfaceVisibility: "hidden" }}
+                  className="manga-panel absolute inset-0 flex flex-col justify-between overflow-hidden border-2 border-iron bg-[#070606] shadow-[0_25px_60px_rgba(0,0,0,0.95)] hover:border-blood/80 transition-colors"
                 >
-                  <path
-                    d="M62 78 L36 112 L54 128 L28 168 L52 184 L32 232 L58 258 L38 302"
-                    stroke="#ff1e32"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M62 78 L36 112 L54 128 L28 168 L52 184 L32 232 L58 258 L38 302"
-                    stroke="#ffd6da"
-                    strokeWidth="0.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </motion.svg>
+                  {/* Bingkai Dalam Kartu Tarot */}
+                  <div className="pointer-events-none absolute inset-2 border border-blood/35 z-20" />
 
-                {/* Petir Merah 2 */}
-                <motion.svg
-                  animate={{
-                    opacity: [0, 0, 0.95, 0.1, 1, 0],
+                  {/* Header Kartu Tarot Depan */}
+                  <div className="relative z-20 flex items-center justify-between border-b border-iron bg-obsidian/95 px-4 py-2.5 font-mono text-[10px] tracking-[0.22em] text-ash">
+                    <span className="text-bone">ARCANA I // DRAGON SLAYER</span>
+                    <span className="inline-flex items-center gap-1 text-blood font-bold">
+                      <RotateCw size={11} />
+                      FLIP
+                    </span>
+                  </div>
+
+                  {/* Artwork Pedang 3D */}
+                  <div className="relative flex-1 flex items-center justify-center bg-[#060505] overflow-hidden [perspective:1200px]">
+                    <img
+                      src="/images/hero-manga.jpg"
+                      alt="Dark fantasy manga illustration"
+                      className="absolute inset-0 h-full w-full object-cover opacity-40 grayscale contrast-125 mix-blend-luminosity"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+
+                    <div className="absolute inset-0 manga-screentone opacity-40 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/80 pointer-events-none" />
+
+                    {/* Asap Merah */}
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                      {crimsonSmokePlumes.map((smoke) => (
+                        <motion.div
+                          key={smoke.id}
+                          style={{ width: smoke.size, height: smoke.size }}
+                          animate={{
+                            x: [smoke.x, smoke.x + 28, smoke.x - 20, smoke.x],
+                            y: [smoke.y + 30, smoke.y - 45, smoke.y - 80],
+                            scale: [0.85, 1.35, 1.6],
+                            opacity: [0.15, 0.5, 0],
+                          }}
+                          transition={{
+                            duration: smoke.duration,
+                            delay: smoke.delay,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="absolute rounded-full bg-radial from-[#ff1e32]/45 via-[#A31320]/25 to-transparent blur-2xl mix-blend-screen"
+                        />
+                      ))}
+                    </div>
+
+                    {/* Bara Api Merah */}
+                    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                      {risingEmbers.map((ember) => (
+                        <motion.span
+                          key={ember.id}
+                          style={{
+                            left: ember.left,
+                            width: ember.size,
+                            height: ember.size,
+                          }}
+                          animate={{
+                            y: [440, -40],
+                            x: [0, 14, -12, 8],
+                            opacity: [0, 1, 0.8, 0],
+                          }}
+                          transition={{
+                            duration: ember.duration,
+                            delay: ember.delay,
+                            repeat: Infinity,
+                            ease: "easeOut",
+                          }}
+                          className="absolute bottom-0 rounded-full bg-[#ff2a3c] shadow-[0_0_10px_#ff1e32]"
+                        />
+                      ))}
+                    </div>
+
+                    {/* Lingkaran Sihir Merah */}
+                    <motion.div
+                      style={{ x: eclipseX, y: eclipseY }}
+                      className="pointer-events-none absolute flex items-center justify-center"
+                    >
+                      <motion.div
+                        animate={{ scale: [0.95, 1.15, 0.95], opacity: [0.45, 0.85, 0.45] }}
+                        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                        className="h-64 w-64 rounded-full bg-[#A31320]/30 blur-2xl"
+                      />
+
+                      <motion.svg
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+                        viewBox="0 0 240 240"
+                        className="absolute h-72 w-72 text-[#ff1e32]/65 drop-shadow-[0_0_14px_rgba(255,30,50,0.85)]"
+                        fill="none"
+                      >
+                        <circle cx="120" cy="120" r="112" stroke="currentColor" strokeWidth="1" strokeDasharray="6 4" />
+                        <circle cx="120" cy="120" r="98" stroke="currentColor" strokeWidth="1.5" />
+                        <polygon points="120,22 205,168 35,168" stroke="currentColor" strokeWidth="1" opacity="0.65" />
+                        <polygon points="120,218 205,72 35,72" stroke="currentColor" strokeWidth="1" opacity="0.65" />
+                        <circle cx="120" cy="120" r="68" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 6" />
+                      </motion.svg>
+
+                      <motion.div
+                        animate={{ rotate: -360, scale: [1, 1.06, 1] }}
+                        transition={{
+                          rotate: { duration: 16, repeat: Infinity, ease: "linear" },
+                          scale: { duration: 3, repeat: Infinity, ease: "easeInOut" },
+                        }}
+                        className="absolute h-48 w-48 rounded-full border border-[#ff2a3c]/60 shadow-[0_0_30px_rgba(163,19,32,0.7),inset_0_0_25px_rgba(163,19,32,0.55)]"
+                      />
+                    </motion.div>
+
+                    {/* Pedang Dragon Slayer 3D + Petir Merah */}
+                    <motion.div
+                      initial={{ y: -340, scale: 1.25, opacity: 0 }}
+                      animate={{ y: 0, scale: 1, opacity: 1 }}
+                      transition={{
+                        delay: 0.18,
+                        duration: 0.34,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      style={{
+                        x: swordX,
+                        y: swordY,
+                        rotateX: swordRotateX,
+                        rotateY: swordRotateY,
+                        rotateZ: swordRotateZ,
+                        transformStyle: "preserve-3d",
+                      }}
+                      className="relative z-10 flex items-center justify-center"
+                    >
+                      {/* Petir Merah 1 */}
+                      <motion.svg
+                        animate={{
+                          opacity: [0, 1, 0.2, 0.95, 0, 0, 0.85, 0],
+                          scale: [0.96, 1.03, 0.98, 1.02, 1],
+                        }}
+                        transition={{
+                          duration: 2.6,
+                          repeat: Infinity,
+                          repeatDelay: 0.8,
+                          ease: "easeInOut",
+                        }}
+                        viewBox="0 0 180 380"
+                        className="pointer-events-none absolute -inset-4 h-[350px] w-auto drop-shadow-[0_0_12px_#ff1e32]"
+                        fill="none"
+                      >
+                        <path
+                          d="M62 78 L36 112 L54 128 L28 168 L52 184 L32 232 L58 258 L38 302"
+                          stroke="#ff1e32"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M62 78 L36 112 L54 128 L28 168 L52 184 L32 232 L58 258 L38 302"
+                          stroke="#ffd6da"
+                          strokeWidth="0.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </motion.svg>
+
+                      {/* Petir Merah 2 */}
+                      <motion.svg
+                        animate={{
+                          opacity: [0, 0, 0.95, 0.1, 1, 0],
+                        }}
+                        transition={{
+                          duration: 2.1,
+                          delay: 1.1,
+                          repeat: Infinity,
+                          repeatDelay: 1.2,
+                          ease: "easeInOut",
+                        }}
+                        viewBox="0 0 180 380"
+                        className="pointer-events-none absolute -inset-4 h-[350px] w-auto drop-shadow-[0_0_14px_#ff1e32]"
+                        fill="none"
+                      >
+                        <path
+                          d="M118 96 L146 134 L126 150 L152 194 L124 218 L148 268 L116 314"
+                          stroke="#ff1e32"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M118 96 L146 134 L126 150 L152 194 L124 218 L148 268 L116 314"
+                          stroke="#ffffff"
+                          strokeWidth="0.8"
+                        />
+                      </motion.svg>
+
+                      {/* SVG Pedang Dragon Slayer 3D */}
+                      <motion.svg
+                        animate={{ y: [-4, 4, -4] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                        className="h-[340px] w-auto drop-shadow-[14px_22px_26px_rgba(0,0,0,0.98)]"
+                        viewBox="0 0 180 420"
+                        fill="none"
+                      >
+                        <defs>
+                          <linearGradient id="darkIronCore" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#141313" />
+                            <stop offset="45%" stopColor="#262424" />
+                            <stop offset="55%" stopColor="#171616" />
+                            <stop offset="100%" stopColor="#0d0c0c" />
+                          </linearGradient>
+
+                          <linearGradient id="silverEdgeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#f2eee6" />
+                            <stop offset="65%" stopColor="#a8a29a" />
+                            <stop offset="100%" stopColor="#524e4a" />
+                          </linearGradient>
+
+                          <linearGradient id="silverEdgeRight" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#3d3a38" />
+                            <stop offset="55%" stopColor="#948e87" />
+                            <stop offset="100%" stopColor="#d9d3c7" />
+                          </linearGradient>
+
+                          <pattern id="forgedGrain" width="4" height="4" patternUnits="userSpaceOnUse">
+                            <circle cx="1" cy="1" r="0.7" fill="#ffffff" fillOpacity="0.08" />
+                            <circle cx="3" cy="3" r="0.6" fill="#000000" fillOpacity="0.35" />
+                          </pattern>
+                        </defs>
+
+                        {/* Pommel */}
+                        <polygon points="78,10 102,10 108,26 72,26" fill="#5e5a56" stroke="#090909" strokeWidth="2" />
+                        <polygon points="72,26 108,26 100,34 80,34" fill="#2b2928" />
+
+                        {/* Gagang Lilitan Kain */}
+                        <rect x="82" y="34" width="16" height="58" fill="#8f8982" stroke="#090909" strokeWidth="2" />
+                        <path
+                          d="M82 42 L98 48 M82 52 L98 58 M82 62 L98 68 M82 72 L98 78 M82 82 L98 88"
+                          stroke="#1c1a19"
+                          strokeWidth="2.5"
+                        />
+
+                        {/* Kain Perban Berkibar */}
+                        <motion.path
+                          animate={{
+                            d: [
+                              "M98 44 Q122 36 134 48 Q118 54 98 52 Z",
+                              "M98 44 Q126 44 138 56 Q120 60 98 52 Z",
+                              "M98 44 Q122 36 134 48 Q118 54 98 52 Z",
+                            ],
+                          }}
+                          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                          fill="#d8d2c7"
+                          stroke="#090909"
+                          strokeWidth="1.5"
+                        />
+                        <motion.path
+                          animate={{
+                            d: [
+                              "M98 50 Q118 54 128 66 Q112 66 98 56 Z",
+                              "M98 50 Q122 60 132 72 Q114 70 98 56 Z",
+                              "M98 50 Q118 54 128 66 Q112 66 98 56 Z",
+                            ],
+                          }}
+                          transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
+                          fill="#b8b1a6"
+                          stroke="#090909"
+                          strokeWidth="1.5"
+                        />
+
+                        {/* Ketebalan 3D Pedang */}
+                        <polygon
+                          points="126,96 134,102 134,344 96,404 90,398 126,340"
+                          fill="#141313"
+                          stroke="#090909"
+                          strokeWidth="1.5"
+                        />
+
+                        {/* Bevel Tajam Kiri */}
+                        <polygon
+                          points="54,96 67,102 67,338 90,398 54,340"
+                          fill="url(#silverEdgeLeft)"
+                          stroke="#090909"
+                          strokeWidth="2"
+                        />
+
+                        {/* Tengah Besi Hitam Tempa */}
+                        <polygon
+                          points="67,102 113,102 113,338 90,398 67,338"
+                          fill="url(#darkIronCore)"
+                        />
+                        <polygon
+                          points="67,102 113,102 113,338 90,398 67,338"
+                          fill="url(#forgedGrain)"
+                        />
+
+                        {/* Bevel Tajam Kanan */}
+                        <polygon
+                          points="113,102 126,96 126,340 90,398 113,338"
+                          fill="url(#silverEdgeRight)"
+                          stroke="#090909"
+                          strokeWidth="2"
+                        />
+
+                        {/* Garis Punggung Tengah */}
+                        <line x1="90" y1="112" x2="90" y2="396" stroke="#474340" strokeWidth="1.8" />
+
+                        {/* Kerah Setengah Lingkaran */}
+                        <path
+                          d="M66 92 H114 V102 C114 116 66 116 66 102 Z"
+                          fill="#78736d"
+                          stroke="#090909"
+                          strokeWidth="2.5"
+                        />
+                        <path
+                          d="M74 96 H106 V101 C106 109 74 109 74 101 Z"
+                          fill="#2b2928"
+                        />
+                        <circle cx="90" cy="103" r="4" fill="#090909" stroke="#b5afa6" strokeWidth="1.5" />
+
+                        {/* Percikan Darah Crimson */}
+                        <path
+                          d="M72 285 Q82 310 75 335 Q85 352 88 378 Q94 345 104 328 Q96 306 106 290 Q92 308 86 294 Z"
+                          fill="#8c0d18"
+                          opacity="0.9"
+                        />
+                        <path
+                          d="M62 325 Q72 342 84 374 Q70 354 60 338 Z"
+                          fill="#a31320"
+                          opacity="0.85"
+                        />
+                      </motion.svg>
+                    </motion.div>
+                  </div>
+
+                  {/* Footer Kartu Tarot Depan */}
+                  <div className="relative z-20 flex items-center justify-between border-t border-iron bg-obsidian/95 px-4 py-2.5 font-mono text-[10px] tracking-[0.22em] text-ash">
+                    <span>I // CURSED BLADE</span>
+                    <span className="text-blood font-bold">CLICK TO REVEAL</span>
+                  </div>
+                </div>
+
+                {/* =========================================================
+                    SISI BELAKANG KARTU TAROT (180°): POTRET ANDA (FLAT & ELEGAN)
+                ========================================================= */}
+                <div
+                  style={{
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)",
                   }}
-                  transition={{
-                    duration: 2.1,
-                    delay: 1.1,
-                    repeat: Infinity,
-                    repeatDelay: 1.2,
-                    ease: "easeInOut",
-                  }}
-                  viewBox="0 0 180 380"
-                  className="pointer-events-none absolute -inset-4 h-[350px] w-auto drop-shadow-[0_0_14px_#ff1e32]"
-                  fill="none"
+                  className="absolute inset-0 flex flex-col justify-between overflow-hidden border-2 border-[#d4af37]/70 bg-[#0b0909] p-3.5 shadow-[0_0_55px_rgba(163,19,32,0.55)]"
                 >
-                  <path
-                    d="M118 96 L146 134 L126 150 L152 194 L124 218 L148 268 L116 314"
-                    stroke="#ff1e32"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M118 96 L146 134 L126 150 L152 194 L124 218 L148 268 L116 314"
-                    stroke="#ffffff"
-                    strokeWidth="0.8"
-                  />
-                </motion.svg>
+                  {/* Ornamen Sudut Kartu Tarot Gothic */}
+                  <div className="pointer-events-none absolute inset-2.5 border border-[#d4af37]/45 z-20" />
+                  <div className="pointer-events-none absolute inset-4 border border-blood/45 z-20" />
 
-                {/* SVG Pedang Dragon Slayer Bergaya Berserk Manga 3D */}
-                <motion.svg
-                  animate={{ y: [-4, 4, -4] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="h-[330px] w-auto drop-shadow-[14px_22px_26px_rgba(0,0,0,0.98)] transition-all duration-500 group-hover:drop-shadow-[0_0_32px_rgba(255,30,50,0.75)]"
-                  viewBox="0 0 180 420"
-                  fill="none"
-                >
-                  <defs>
-                    <linearGradient id="darkIronCore" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#141313" />
-                      <stop offset="45%" stopColor="#262424" />
-                      <stop offset="55%" stopColor="#171616" />
-                      <stop offset="100%" stopColor="#0d0c0c" />
-                    </linearGradient>
+                  {/* Header Angka Romawi Kartu Tarot */}
+                  <div className="relative z-20 flex items-center justify-between border-b border-[#d4af37]/30 bg-obsidian/90 px-4 py-2 font-mono text-[10px] tracking-[0.25em]">
+                    <span className="text-[#d4af37] font-bold">0 // THE STRUGGLER</span>
+                    <span className="inline-flex items-center gap-1 text-blood font-bold">
+                      <RotateCw size={11} />
+                      BLADE
+                    </span>
+                  </div>
 
-                    <linearGradient id="silverEdgeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#f2eee6" />
-                      <stop offset="65%" stopColor="#a8a29a" />
-                      <stop offset="100%" stopColor="#524e4a" />
-                    </linearGradient>
+                  {/* Bingkai Utama Foto Anda (Flat / Tanpa Miring 3D) */}
+                  <div className="relative my-2 flex-1 overflow-hidden border border-[#d4af37]/40 bg-[#120d0d]">
+                    {/* Ganti /images/mutaz-tarot.jpg dengan foto terbaik Anda */}
+                    <img
+                      src="/images/mutaz-tarot.jpg"
+                      alt="Mutaz — The Struggler Tarot Portrait"
+                      className="h-full w-full object-cover object-center contrast-110"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
 
-                    <linearGradient id="silverEdgeRight" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#3d3a38" />
-                      <stop offset="55%" stopColor="#948e87" />
-                      <stop offset="100%" stopColor="#d9d3c7" />
-                    </linearGradient>
+                    {/* Placeholder elegan jika foto belum ditaruh di public/images/mutaz-tarot.jpg */}
+                    <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#17090b] via-[#0d0a0a] to-[#17090b]">
+                      <svg viewBox="0 0 24 36" className="h-14 w-auto text-blood/70 mb-3" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2v32M12 2 5 11l7 7 7-7-7-9ZM12 18l-7 7 7 9 7-9-7-7Z" />
+                      </svg>
+                      <span className="font-mono text-[10px] tracking-[0.22em] text-[#d4af37]">
+                        PORTRAIT SLOT
+                      </span>
+                      <span className="mt-1 font-mono text-[9px] tracking-[0.15em] text-ash">
+                        public/images/mutaz-tarot.jpg
+                      </span>
+                    </div>
 
-                    <linearGradient id="crimsonMagicSweep" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#ff1e32" stopOpacity="0" />
-                      <stop offset="50%" stopColor="#ff2a3c" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#ff1e32" stopOpacity="0" />
-                    </linearGradient>
+                    {/* Vignette & Lingkaran Halo Tarot di Belakang Kepala */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090707] via-transparent to-[#090707]/45" />
+                    <div className="pointer-events-none absolute top-5 left-1/2 -translate-x-1/2 h-40 w-40 rounded-full border border-[#d4af37]/35 shadow-[0_0_30px_rgba(212,175,55,0.2)]" />
 
-                    <pattern id="forgedGrain" width="4" height="4" patternUnits="userSpaceOnUse">
-                      <circle cx="1" cy="1" r="0.7" fill="#ffffff" fillOpacity="0.08" />
-                      <circle cx="3" cy="3" r="0.6" fill="#000000" fillOpacity="0.35" />
-                    </pattern>
-                  </defs>
+                    {/* Emblem Brand of Sacrifice di Bawah Tengah Bingkai */}
+                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex h-9 w-9 items-center justify-center rotate-45 border border-[#d4af37]/80 bg-obsidian/95 shadow-[0_0_16px_rgba(163,19,32,0.85)]">
+                      <svg
+                        viewBox="0 0 24 36"
+                        className="h-5 w-auto -rotate-45 text-[#ff2a3c]"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                      >
+                        <path d="M12 2v32M12 2 5 11l7 7 7-7-7-9ZM12 18l-7 7 7 9 7-9-7-7Z" />
+                      </svg>
+                    </div>
+                  </div>
 
-                  {/* Pommel */}
-                  <polygon points="78,10 102,10 108,26 72,26" fill="#5e5a56" stroke="#090909" strokeWidth="2" />
-                  <polygon points="72,26 108,26 100,34 80,34" fill="#2b2928" />
-
-                  {/* Gagang Lilitan Kain */}
-                  <rect x="82" y="34" width="16" height="58" fill="#8f8982" stroke="#090909" strokeWidth="2" />
-                  <path
-                    d="M82 42 L98 48 M82 52 L98 58 M82 62 L98 68 M82 72 L98 78 M82 82 L98 88"
-                    stroke="#1c1a19"
-                    strokeWidth="2.5"
-                  />
-
-                  {/* Kain Perban Berkibar */}
-                  <motion.path
-                    animate={{
-                      d: [
-                        "M98 44 Q122 36 134 48 Q118 54 98 52 Z",
-                        "M98 44 Q126 44 138 56 Q120 60 98 52 Z",
-                        "M98 44 Q122 36 134 48 Q118 54 98 52 Z",
-                      ],
-                    }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                    fill="#d8d2c7"
-                    stroke="#090909"
-                    strokeWidth="1.5"
-                  />
-                  <motion.path
-                    animate={{
-                      d: [
-                        "M98 50 Q118 54 128 66 Q112 66 98 56 Z",
-                        "M98 50 Q122 60 132 72 Q114 70 98 56 Z",
-                        "M98 50 Q118 54 128 66 Q112 66 98 56 Z",
-                      ],
-                    }}
-                    transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
-                    fill="#b8b1a6"
-                    stroke="#090909"
-                    strokeWidth="1.5"
-                  />
-
-                  {/* Ketebalan 3D Pedang */}
-                  <polygon
-                    points="126,96 134,102 134,344 96,404 90,398 126,340"
-                    fill="#141313"
-                    stroke="#090909"
-                    strokeWidth="1.5"
-                  />
-
-                  {/* Bevel Tajam Kiri */}
-                  <polygon
-                    points="54,96 67,102 67,338 90,398 54,340"
-                    fill="url(#silverEdgeLeft)"
-                    stroke="#090909"
-                    strokeWidth="2"
-                  />
-
-                  {/* Tengah Besi Hitam Tempa */}
-                  <polygon
-                    points="67,102 113,102 113,338 90,398 67,338"
-                    fill="url(#darkIronCore)"
-                  />
-                  <polygon
-                    points="67,102 113,102 113,338 90,398 67,338"
-                    fill="url(#forgedGrain)"
-                  />
-
-                  {/* Bevel Tajam Kanan */}
-                  <polygon
-                    points="113,102 126,96 126,340 90,398 113,338"
-                    fill="url(#silverEdgeRight)"
-                    stroke="#090909"
-                    strokeWidth="2"
-                  />
-
-                  {/* Garis Punggung Tengah */}
-                  <line x1="90" y1="112" x2="90" y2="396" stroke="#474340" strokeWidth="1.8" />
-
-                  {/* Kerah Setengah Lingkaran */}
-                  <path
-                    d="M66 92 H114 V102 C114 116 66 116 66 102 Z"
-                    fill="#78736d"
-                    stroke="#090909"
-                    strokeWidth="2.5"
-                  />
-                  <path
-                    d="M74 96 H106 V101 C106 109 74 109 74 101 Z"
-                    fill="#2b2928"
-                  />
-                  <circle cx="90" cy="103" r="4" fill="#090909" stroke="#b5afa6" strokeWidth="1.5" />
-
-                  {/* Percikan Darah Crimson */}
-                  <path
-                    d="M72 285 Q82 310 75 335 Q85 352 88 378 Q94 345 104 328 Q96 306 106 290 Q92 308 86 294 Z"
-                    fill="#8c0d18"
-                    opacity="0.9"
-                  />
-                  <path
-                    d="M62 325 Q72 342 84 374 Q70 354 60 338 Z"
-                    fill="#a31320"
-                    opacity="0.85"
-                  />
-
-                  {/* Kilatan Energi Sihir Merah */}
-                  <motion.polygon
-                    points="54,96 126,96 126,340 90,398 54,340"
-                    fill="url(#crimsonMagicSweep)"
-                    animate={{ opacity: [0, 0.85, 0] }}
-                    transition={{
-                      duration: 2.2,
-                      repeat: Infinity,
-                      repeatDelay: 1.8,
-                      ease: "easeInOut",
-                    }}
-                  />
-                </motion.svg>
+                  {/* Pelat Nama Tarot Klasik di Bawah */}
+                  <div className="relative z-20 border-t border-[#d4af37]/35 bg-obsidian/95 px-4 py-2.5 text-center">
+                    <p className="font-display text-base font-extrabold tracking-[0.28em] text-[#f3e6c8]">
+                      MUTAZ
+                    </p>
+                    <p className="mt-0.5 font-mono text-[9px] tracking-[0.24em] text-blood font-bold">
+                      ARCHITECT OF SHADOW &amp; IRON
+                    </p>
+                  </div>
+                </div>
               </motion.div>
-            </div>
-
-            {/* Panel Footer */}
-            <div className="relative z-20 flex items-center justify-between border-t border-iron bg-obsidian px-4 py-2.5 font-mono text-[10px] tracking-[0.2em] text-ash">
-              <span>THE HEAP OF RAW IRON</span>
-              <span className="text-bone">01 / 04</span>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </motion.div>
     </section>
