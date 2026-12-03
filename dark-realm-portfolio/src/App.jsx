@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import MainLayout from "./layouts/MainLayout";
 import Hero from "./components/Hero";
 import Skills from "./components/Skills";
-import Projects from "./components/Projects";
+import Mountain from "./components/Mountain";
 import AboutPage from "./pages/AboutPage";
 import EducationPage from "./pages/EducationPage";
 import OrganizationPage from "./pages/OrganizationPage";
@@ -52,7 +52,7 @@ function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal direction="right" amount={0.15}>
-          <Projects />
+          <Mountain />
         </ScrollReveal>
       </div>
     </MainLayout>

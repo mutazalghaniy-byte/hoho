@@ -6,12 +6,11 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const leftNav = [
   { num: "I", label: "ABOUT", to: "/about" },
   { num: "II", label: "EDUCATION", to: "/education" },
-  { num: "III", label: "ORGANIZATION", to: "/organization" },
 ];
 
 const rightNav = [
-  { num: "IV", label: "JOURNEY", to: "/#projects" },
-  { num: "V", label: "CONTACT", to: "/contact" },
+  { num: "III", label: "ORGANIZATION", to: "/organization" },
+  { num: "IV", label: "CONTACT", to: "/contact" },
 ];
 
 const allNav = [...leftNav, ...rightNav];
@@ -57,9 +56,6 @@ export default function Navbar() {
         location.pathname === "/organization" ||
         location.pathname === "/organisasi"
       );
-    }
-    if (to === "/#projects") {
-      return location.pathname === "/" && location.hash === "#projects";
     }
     return location.pathname === to;
   };
@@ -288,7 +284,7 @@ export default function Navbar() {
             isCollapsed ? "w-auto justify-center" : "w-full"
           }`}
         >
-          {/* SISI KIRI: ABOUT, EDUCATION, & ORGANIZATION */}
+          {/* SISI KIRI: ABOUT (/about) & EDUCATION (/education) */}
           <AnimatePresence mode="popLayout">
             {!isCollapsed && (
               <motion.nav
@@ -297,7 +293,7 @@ export default function Navbar() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.25 }}
                 aria-label="Left navigation"
-                className="hidden lg:flex flex-1 items-center justify-start gap-6 xl:gap-8"
+                className="hidden md:flex flex-1 items-center justify-start gap-8"
               >
                 {leftNav.map((item) => {
                   const active = isActiveNav(item.to);
@@ -306,13 +302,13 @@ export default function Navbar() {
                       key={item.to}
                       to={item.to}
                       onClick={closeMenu}
-                      className={`group relative py-1.5 font-mono text-xs tracking-[0.18em] transition-colors ${
+                      className={`group relative py-1.5 font-mono text-xs tracking-[0.2em] transition-colors ${
                         active
                           ? "text-[#E8E2D6]"
                           : "text-[#E8E2D6]/80 hover:text-[#E8E2D6]"
                       }`}
                     >
-                      <span className="text-[#A31320] mr-1.5">CH.{item.num}</span>
+                      <span className="text-[#A31320] mr-2">CH.{item.num}</span>
                       <span>{item.label}</span>
                       <span
                         className={`absolute bottom-0 left-0 h-[1.5px] bg-[#A31320] shadow-[0_0_8px_#A31320] transition-all duration-300 ${
@@ -332,7 +328,7 @@ export default function Navbar() {
             onClick={closeMenu}
             aria-label="Hero Home"
             className={`group relative flex items-center justify-center ${
-              isCollapsed ? "gap-0" : "gap-3 mx-auto lg:mx-6"
+              isCollapsed ? "gap-0" : "gap-3 mx-auto"
             }`}
           >
             <motion.div
@@ -400,7 +396,7 @@ export default function Navbar() {
             )}
           </Link>
 
-          {/* SISI KANAN: JOURNEY (/#projects) & CONTACT (/contact) */}
+          {/* SISI KANAN: ORGANIZATION (/organization) & CONTACT (/contact) */}
           <AnimatePresence mode="popLayout">
             {!isCollapsed && (
               <motion.nav
@@ -409,7 +405,7 @@ export default function Navbar() {
                 exit={{ opacity: 0, x: 20 }}
                 transition={{ duration: 0.25 }}
                 aria-label="Right navigation"
-                className="hidden lg:flex flex-1 items-center justify-end gap-6 xl:gap-8"
+                className="hidden md:flex flex-1 items-center justify-end gap-8"
               >
                 {rightNav.map((item) => {
                   const active = isActiveNav(item.to);
@@ -418,13 +414,13 @@ export default function Navbar() {
                       key={item.to}
                       to={item.to}
                       onClick={closeMenu}
-                      className={`group relative py-1.5 font-mono text-xs tracking-[0.18em] transition-colors ${
+                      className={`group relative py-1.5 font-mono text-xs tracking-[0.2em] transition-colors ${
                         active
                           ? "text-[#E8E2D6]"
                           : "text-[#E8E2D6]/80 hover:text-[#E8E2D6]"
                       }`}
                     >
-                      <span className="text-[#A31320] mr-1.5">CH.{item.num}</span>
+                      <span className="text-[#A31320] mr-2">CH.{item.num}</span>
                       <span>{item.label}</span>
                       <span
                         className={`absolute bottom-0 left-0 h-[1.5px] bg-[#A31320] shadow-[0_0_8px_#A31320] transition-all duration-300 ${
@@ -438,21 +434,21 @@ export default function Navbar() {
             )}
           </AnimatePresence>
 
-          {/* TOMBOL MENU MOBILE & TABLET */}
+          {/* TOMBOL MENU MOBILE */}
           {!isCollapsed && (
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="flex lg:hidden h-10 w-10 items-center justify-center border border-[#292929] bg-[#171717] text-[#E8E2D6] hover:border-[#A31320] hover:text-[#A31320]"
+              className="flex md:hidden h-10 w-10 items-center justify-center border border-[#292929] bg-[#171717] text-[#E8E2D6] hover:border-[#A31320] hover:text-[#A31320]"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           )}
         </div>
 
-        {/* MOBILE / TABLET DROPDOWN DRAWER */}
+        {/* MOBILE DROPDOWN DRAWER */}
         <AnimatePresence>
           {menuOpen && !isCollapsed && (
             <motion.nav
@@ -460,7 +456,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="fixed top-[76px] left-4 right-4 border border-[#292929] bg-[#090909]/98 px-6 py-3 shadow-2xl lg:hidden z-40"
+              className="fixed top-[76px] left-4 right-4 border border-[#292929] bg-[#090909]/98 px-6 py-3 shadow-2xl md:hidden z-40"
               aria-label="Mobile navigation"
             >
               <div className="flex flex-col divide-y divide-[#292929]">
