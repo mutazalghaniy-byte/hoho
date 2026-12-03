@@ -73,7 +73,7 @@ function AnimatedRoutes() {
     setIsPageLoading(true);
     const timer = setTimeout(() => {
       setIsPageLoading(false);
-    }, 550);
+    }, 600);
 
     return () => clearTimeout(timer);
   }, [location.pathname]);
