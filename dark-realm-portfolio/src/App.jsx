@@ -7,6 +7,7 @@ import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import AboutPage from "./pages/AboutPage";
 import EducationPage from "./pages/EducationPage";
+import OrganizationPage from "./pages/OrganizationPage";
 import ContactPage from "./pages/ContactPage";
 import PageLoader from "./components/PageLoader";
 import ScrollReveal from "./components/ScrollReveal";
@@ -93,6 +94,8 @@ function AnimatedRoutes() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/education" element={<EducationPage />} />
+            <Route path="/organization" element={<OrganizationPage />} />
+            <Route path="/organisasi" element={<OrganizationPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/contack" element={<ContactPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
