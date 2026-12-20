@@ -98,7 +98,7 @@ export default function Footer() {
             {/* Teks Brand */}
             <div className="flex flex-col">
               <span className="font-display text-lg font-bold tracking-[0.22em] text-[#E8E2D6] group-hover:text-white transition-colors">
-                MUTAZ<span className="text-[#ff1e32]">.</span>
+                GHANIY<span className="text-[#ff1e32]">.</span>
               </span>
               <span className="font-mono text-[9px] tracking-[0.22em] text-[#77716b]">
                 DARK REALM // STRUGGLER
@@ -114,7 +114,7 @@ export default function Footer() {
             INTERSTICE REALM // 2026
           </span>
           <p className="font-mono text-[10px] tracking-[0.15em] text-[#77716b]">
-            © 2026 MUTAZ. FORGED IN DARKNESS &amp; CODE.
+            © 2026 GHANIY. FORGED IN DARKNESS &amp; CODE.
           </p>
         </div>
 

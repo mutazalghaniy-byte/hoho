@@ -387,7 +387,7 @@ export default function Navbar() {
                 className="flex flex-col items-start overflow-hidden whitespace-nowrap"
               >
                 <span className="font-display text-lg md:text-xl font-extrabold tracking-[0.26em] text-[#E8E2D6]">
-                  MUTAZ<span className="text-[#A31320]">.</span>
+                  GHANIY<span className="text-[#A31320]">.</span>
                 </span>
                 <span className="font-mono text-[8px] tracking-[0.28em] text-[#77716B]">
                   DARK REALM

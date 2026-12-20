@@ -1,45 +1,404 @@
-export const organizationArchive = {
-  period: "1 FULL TERM // 2025 — 2026",
-  organizationName: "HIMPUNAN MAHASISWA",
-  role: "PENGURUS AKTIF // EKSEKUSI PROGRAM KERJA",
-  overview:
-    "Menjalankan amanah kepengurusan penuh selama satu tahun periode dengan fokus pada perencanaan, koordinasi lintas divisi, dan eksekusi berbagai program kerja mahasiswa.",
-  programs: [
-    {
-      code: "PRG // 01",
-      title: "PROGRAM KERJA UNGGULAN 01",
-      division: "DIVISI & KOORDINASI",
-      status: "ACCOMPLISHED",
-      description:
-        "Deskripsi singkat mengenai latar belakang, peran Anda dalam kepanitiaan/kepengurusan, serta dampak kegiatan bagi mahasiswa.",
-      tags: ["LEADERSHIP", "MANAJEMEN ACARA", "TEAMWORK"],
-    },
-    {
-      code: "PRG // 02",
-      title: "PROGRAM KERJA UNGGULAN 02",
-      division: "PENGEMBANGAN & AKADEMIK",
-      status: "ACCOMPLISHED",
-      description:
-        "Deskripsi singkat pelaksanaan kegiatan, pengelolaan sumber daya, dan pencapaian target selama masa kepengurusan.",
-      tags: ["PUBLIC SPEAKING", "EKSEKUSI", "KOLABORASI"],
-    },
-    {
-      code: "PRG // 03",
-      title: "PROGRAM KERJA UNGGULAN 03",
-      division: "MEDIA, KREATIF & DOKUMENTASI",
-      status: "ACCOMPLISHED",
-      description:
-        "Perancangan publikasi visual, dokumentasi kegiatan, dan komunikasi publik untuk mendukung kelancaran rangkaian program kerja.",
-      tags: ["VISUAL MEDIA", "PUBLIKASI", "DOKUMENTASI"],
-    },
-    {
-      code: "PRG // 04",
-      title: "PROGRAM KERJA UNGGULAN 04",
-      division: "PENGABDIAN & RELASI EKSTERNAL",
-      status: "ACCOMPLISHED",
-      description:
-        "Koordinasi dengan pihak eksternal maupun masyarakat sekitar dalam menyukseskan agenda sosial dan kemahasiswaan.",
-      tags: ["EXTERNAL RELATIONS", "PROBLEM SOLVING"],
-    },
-  ],
-};
+// =========================================================
+// BAGIAN 01 (UTAMA): PROJEK YANG SUDAH SAYA BUAT
+// =========================================================
+export const orgProjects = [
+  {
+    id: "PRJ-01",
+    code: "PROJ.01",
+    title: "PORTAL INFORMASI HIMPUNAN",
+    category: "WEB PLATFORM // FULLSTACK",
+    year: "2025",
+    status: "DEPLOYED",
+    role: "Lead Frontend & UI Architect",
+    coverImage: "/images/org/projects/portal-himpunan.jpg",
+    summary:
+      "Website resmi organisasi sebagai pusat publikasi artikel, kalender program kerja, dan arsip dokumen pengurus.",
+    details:
+      "Dibangun untuk mempermudah akses informasi bagi mahasiswa serta menyatukan dokumentasi lintas divisi dalam satu antarmuka responsif.",
+    techStack: ["React", "Tailwind CSS", "Motion", "REST API"],
+    liveUrl: "https://example.com",
+    repoUrl: "https://github.com",
+    highlights: [
+      "Dashboard navigasi agenda & arsip proker terpusat",
+      "Optimasi tampilan mobile untuk akses cepat mahasiswa",
+      "Sistem komponen modular yang mudah dirawat pengurus baru",
+    ],
+  },
+  {
+    id: "PRJ-02",
+    code: "PROJ.02",
+    title: "LANDING PAGE EVENT & SEMINAR",
+    category: "EVENT MICROSITE // UI/UX",
+    year: "2025",
+    status: "COMPLETED",
+    role: "UI Designer & Developer",
+    coverImage: "/images/org/projects/event-landing.jpg",
+    summary:
+      "Halaman kampanye interaktif untuk pendaftaran seminar nasional, lengkap dengan rundown, profil pembicara, dan FAQ.",
+    details:
+      "Dirancang selaras dengan identitas visual acara agar alur pendaftaran peserta cepat, jelas, dan terlihat profesional.",
+    techStack: ["React", "Vite", "Tailwind CSS", "Figma"],
+    liveUrl: "https://example.com",
+    repoUrl: "https://github.com",
+    highlights: [
+      "Struktur halaman konversi tinggi untuk pendaftaran peserta",
+      "Integrasi tautan registrasi & rundown interaktif",
+      "Animasi masuk halus tanpa membebani kecepatan muat",
+    ],
+  },
+  {
+    id: "PRJ-03",
+    code: "PROJ.03",
+    title: "SISTEM ARSIP & INVENTARIS DIVISI",
+    category: "INTERNAL TOOL // PRODUCTIVITY",
+    year: "2026",
+    status: "ACTIVE",
+    role: "Creator & Maintainer",
+    coverImage: "/images/org/projects/arsip-divisi.jpg",
+    summary:
+      "Alat bantu internal untuk melacak kebutuhan perlengkapan, link desain, serta status progres tiap program kerja.",
+    details:
+      "Mengurangi kebingungan pencarian file lintas chat grup dengan sistem pengelompokan direktori dan status kerja yang rapi.",
+    techStack: ["JavaScript", "React", "Local Storage", "UI System"],
+    liveUrl: "",
+    repoUrl: "https://github.com",
+    highlights: [
+      "Pencatatan cepat status tugas & tenggat waktu panitia",
+      "Tautan terstruktur menuju aset desain & dokumentasi",
+      "Antarmuka gelap kontras tinggi agar nyaman dipakai malam hari",
+    ],
+  },
+  {
+    id: "PRJ-04",
+    code: "PROJ.04",
+    title: "BRANDING & DESIGN SYSTEM KIT",
+    category: "DESIGN SYSTEM // VISUAL IDENTITY",
+    year: "2025–2026",
+    status: "ARCHIVED",
+    role: "Visual Designer",
+    coverImage: "/images/org/projects/design-system.jpg",
+    summary:
+      "Kumpulan template feed Instagram, story, sertifikat, ID card, dan panduan warna resmi satu periode kepengurusan.",
+    details:
+      "Menjaga konsistensi visual seluruh publikasi organisasi dari awal periode hingga laporan pertanggungjawaban.",
+    techStack: ["Figma", "Photoshop", "Canva", "Typography"],
+    liveUrl: "",
+    repoUrl: "",
+    highlights: [
+      "Panduan grid, palet warna, dan pasangan tipografi baku",
+      "Lebih dari 40+ template siap pakai untuk tim media",
+      "Mempercepat waktu produksi konten tiap mendekati acara",
+    ],
+  },
+];
+
+// =========================================================
+// BAGIAN 02: 6 FOLDER DESAIN YANG BERGERAK
+// Hover: folder membuka & memperlihatkan sedikit isi foto desain
+// Klik: membuka galeri gambar lengkap
+// =========================================================
+export const designFolders = [
+  {
+    id: "DIR-01",
+    num: "01",
+    tag: "POSTER",
+    title: "Poster & Pamflet Acara",
+    subtitle: "Publikasi utama seminar, webinar & open recruitment",
+    countLabel: "4 DESIGNS",
+    images: [
+      {
+        src: "/images/org/designs/poster-1.jpg",
+        title: "Poster Seminar Utama",
+        tool: "Photoshop // Figma",
+        desc: "Key visual utama publikasi seminar tahunan organisasi.",
+      },
+      {
+        src: "/images/org/designs/poster-2.jpg",
+        title: "Pamflet Open Recruitment",
+        tool: "Figma",
+        desc: "Poster rekrutmen anggota baru dengan hirarki informasi ringkas.",
+      },
+      {
+        src: "/images/org/designs/poster-3.jpg",
+        title: "Countdown Event Poster",
+        tool: "Photoshop",
+        desc: "Seri hitung mundur H-7 hingga H-1 menuju hari pelaksanaan.",
+      },
+      {
+        src: "/images/org/designs/poster-4.jpg",
+        title: "Poster Workshop Internal",
+        tool: "Canva // Figma",
+        desc: "Publikasi pelatihan teknis khusus pengurus dan mahasiswa.",
+      },
+    ],
+  },
+  {
+    id: "DIR-02",
+    num: "02",
+    tag: "SOCIAL",
+    title: "Feed & Carousel Instagram",
+    subtitle: "Konten edukasi, microblog & rekap kegiatan",
+    countLabel: "5 DESIGNS",
+    images: [
+      {
+        src: "/images/org/designs/feed-1.jpg",
+        title: "Carousel Profil Kabinet",
+        tool: "Figma",
+        desc: "Desain sambungan (seamless) pengenalan pengurus & divisi.",
+      },
+      {
+        src: "/images/org/designs/feed-2.jpg",
+        title: "Microblog Edukasi",
+        tool: "Figma",
+        desc: "Seri slide informatif dengan tipografi tegas dan kontras.",
+      },
+      {
+        src: "/images/org/designs/feed-3.jpg",
+        title: "Greeting Hari Besar",
+        tool: "Photoshop",
+        desc: "Template ucapan hari nasional dan momentum kampus.",
+      },
+      {
+        src: "/images/org/designs/feed-4.jpg",
+        title: "Recap Dokumentasi Proker",
+        tool: "Lightroom // Figma",
+        desc: "Kolase visual rangkuman kegiatan setelah acara selesai.",
+      },
+      {
+        src: "/images/org/designs/feed-5.jpg",
+        title: "Announcement Highlight",
+        tool: "Figma",
+        desc: "Layout pengumuman cepat agar mudah dipindai di beranda.",
+      },
+    ],
+  },
+  {
+    id: "DIR-03",
+    num: "03",
+    tag: "MERCH",
+    title: "Lanyard, ID Card & Merch",
+    subtitle: "Identitas panitia, baju PDH & stiker komunitas",
+    countLabel: "4 DESIGNS",
+    images: [
+      {
+        src: "/images/org/designs/merch-1.jpg",
+        title: "ID Card Panitia & Peserta",
+        tool: "Figma // Illustrator",
+        desc: "Desain tanda pengenal dua sisi lengkap dengan QR absensi.",
+      },
+      {
+        src: "/images/org/designs/merch-2.jpg",
+        title: "Mockup Lanyard Organisasi",
+        tool: "Photoshop",
+        desc: "Pola lanyard repetitif warna primer untuk cetak sublim.",
+      },
+      {
+        src: "/images/org/designs/merch-3.jpg",
+        title: "Desain Apparel / Kaos Event",
+        tool: "Photoshop",
+        desc: "Ilustrasi tipografi belakang dan emblem dada depan.",
+      },
+      {
+        src: "/images/org/designs/merch-4.jpg",
+        title: "Pack Stiker Die-Cut",
+        tool: "Illustrator",
+        desc: "Kumpulan stiker maskot dan jargon khas himpunan.",
+      },
+    ],
+  },
+  {
+    id: "DIR-04",
+    num: "04",
+    tag: "STAGE",
+    title: "Banner, Backdrop & Stage",
+    subtitle: "Aset cetak skala besar untuk panggung & photobooth",
+    countLabel: "4 DESIGNS",
+    images: [
+      {
+        src: "/images/org/designs/stage-1.jpg",
+        title: "Backdrop Panggung Utama",
+        tool: "Photoshop",
+        desc: "Visual latar ukuran besar selaras pencahayaan auditorium.",
+      },
+      {
+        src: "/images/org/designs/stage-2.jpg",
+        title: "X-Banner Registrasi",
+        tool: "Figma // Corel",
+        desc: "Petunjuk alur masuk dan area check-in peserta acara.",
+      },
+      {
+        src: "/images/org/designs/stage-3.jpg",
+        title: "Frame Photobooth Event",
+        tool: "Photoshop",
+        desc: "Desain panel foto kenang-kenangan panitia dan tamu.",
+      },
+      {
+        src: "/images/org/designs/stage-4.jpg",
+        title: "Slide Bumper & Cue Card",
+        tool: "Figma",
+        desc: "Layar pembuka LED dan kartu pegangan MC panggung.",
+      },
+    ],
+  },
+  {
+    id: "DIR-05",
+    num: "05",
+    tag: "DOCS",
+    title: "Sertifikat & Deck Proposal",
+    subtitle: "Dokumen resmi sponsorship, pembicara & peserta",
+    countLabel: "4 DESIGNS",
+    images: [
+      {
+        src: "/images/org/designs/docs-1.jpg",
+        title: "Sertifikat Peserta",
+        tool: "Figma",
+        desc: "Layout sertifikat formal dengan area penomoran otomatis.",
+      },
+      {
+        src: "/images/org/designs/docs-2.jpg",
+        title: "Plakat & Piagam Pembicara",
+        tool: "Illustrator // Figma",
+        desc: "Desain apresiasi eksklusif bagi pemateri & juri tamu.",
+      },
+      {
+        src: "/images/org/designs/docs-3.jpg",
+        title: "Pitch Deck Sponsorship",
+        tool: "Figma",
+        desc: "Presentasi benefit kerja sama bagi mitra & sponsor acara.",
+      },
+      {
+        src: "/images/org/designs/docs-4.jpg",
+        title: "Booklet Panduan Peserta",
+        tool: "Figma",
+        desc: "Guidebook tata tertib, jadwal, dan peta lokasi kegiatan.",
+      },
+    ],
+  },
+  {
+    id: "DIR-06",
+    num: "06",
+    tag: "MOTION",
+    title: "UI Shot & Motion Frame",
+    subtitle: "Cuplikan storyboard video, thumbnail & eksplorasi UI",
+    countLabel: "4 DESIGNS",
+    images: [
+      {
+        src: "/images/org/designs/motion-1.jpg",
+        title: "Thumbnail Aftermovie",
+        tool: "Photoshop // CapCut",
+        desc: "Cover video rekap kegiatan dengan focal point kuat.",
+      },
+      {
+        src: "/images/org/designs/motion-2.jpg",
+        title: "Frame Bumper Intro Logo",
+        tool: "Alight Motion",
+        desc: "Keyframe transisi pembuka logo untuk video teaser.",
+      },
+      {
+        src: "/images/org/designs/motion-3.jpg",
+        title: "Story Teaser Frame Set",
+        tool: "Figma // CapCut",
+        desc: "Rangkaian tampilan vertikal 9:16 untuk promosi cepat.",
+      },
+      {
+        src: "/images/org/designs/motion-4.jpg",
+        title: "Mockup Antarmuka Web",
+        tool: "Figma",
+        desc: "Eksplorasi konsep tampilan halaman portal & dashboard.",
+      },
+    ],
+  },
+];
+
+// =========================================================
+// BAGIAN 03: ARSIP FOTO SETIAP PROKER (BANYAK FOTO)
+// Tampilan berbeda (Vault / Dossier Horizontal)
+// Hover: menyebarkan banyak foto sekaligus
+// Klik: membuka grid seluruh foto proker + mode zoom
+// =========================================================
+export const prokerVaults = [
+  {
+    id: "VK-01",
+    vaultNo: "VAULT 01",
+    title: "SEMINAR & WORKSHOP TEKNOLOGI",
+    division: "DIVISI ACARA & MEDIA KREATIF",
+    date: "MARET 2025",
+    role: "Kreatif & Dokumentasi Visual",
+    summary:
+      "Dokumentasi lengkap mulai dari persiapan panggung, registrasi peserta, sesi materi, hingga foto bersama seluruh panitia.",
+    photos: [
+      { src: "/images/org/proker/seminar-01.jpg", caption: "Persiapan venue & cek sound pagi hari" },
+      { src: "/images/org/proker/seminar-02.jpg", caption: "Antrean meja registrasi peserta" },
+      { src: "/images/org/proker/seminar-03.jpg", caption: "Sambutan ketua pelaksana & pembukaan" },
+      { src: "/images/org/proker/seminar-04.jpg", caption: "Sesi pemaparan materi utama" },
+      { src: "/images/org/proker/seminar-05.jpg", caption: "Antusiasme peserta saat sesi tanya jawab" },
+      { src: "/images/org/proker/seminar-06.jpg", caption: "Praktik langsung & diskusi meja" },
+      { src: "/images/org/proker/seminar-07.jpg", caption: "Penyerahan plakat & sertifikat pemateri" },
+      { src: "/images/org/proker/seminar-08.jpg", caption: "Penutupan & foto bersama seluruh peserta" },
+      { src: "/images/org/proker/seminar-09.jpg", caption: "Tim panitia di balik layar" },
+      { src: "/images/org/proker/seminar-10.jpg", caption: "Evaluasi ringan pasca-acara selesai" },
+    ],
+  },
+  {
+    id: "VK-02",
+    vaultNo: "VAULT 02",
+    title: "MAKRAB & KADERISASI ANGGOTA BARU",
+    division: "PSDM & KOORDINASI LAPANGAN",
+    date: "AGUSTUS 2025",
+    role: "Panitia Inti & Publikasi",
+    summary:
+      "Rangkaian kegiatan penyambutan anggota baru, dinamika kelompok, sesi bonding malam, hingga pengukuhan angkatan.",
+    photos: [
+      { src: "/images/org/proker/makrab-01.jpg", caption: "Apel keberangkatan & briefing peserta" },
+      { src: "/images/org/proker/makrab-02.jpg", caption: "Perjalanan bersama menuju lokasi acara" },
+      { src: "/images/org/proker/makrab-03.jpg", caption: "Sesi perkenalan antar divisi" },
+      { src: "/images/org/proker/makrab-04.jpg", caption: "Games kekompakan tim di lapangan" },
+      { src: "/images/org/proker/makrab-05.jpg", caption: "Makan bersama seluruh peserta & panitia" },
+      { src: "/images/org/proker/makrab-06.jpg", caption: "Sharing pengalaman alumni & pengurus" },
+      { src: "/images/org/proker/makrab-07.jpg", caption: "Malam keakraban & pentas seni" },
+      { src: "/images/org/proker/makrab-08.jpg", caption: "Sesi api unggun & refleksi malam" },
+      { src: "/images/org/proker/makrab-09.jpg", caption: "Foto bersama sunrise pagi hari" },
+    ],
+  },
+  {
+    id: "VK-03",
+    vaultNo: "VAULT 03",
+    title: "PELATIHAN INTERNAL & UPGRADING",
+    division: "INTERNAL & PENGEMBANGAN SKILL",
+    date: "NOVEMBER 2025",
+    role: "Mentor Desain & Eksekusi",
+    summary:
+      "Dokumentasi sesi upgrading rutin pengurus mengenai manajemen acara, alur kerja kolaborasi, serta produksi media visual.",
+    photos: [
+      { src: "/images/org/proker/upgrading-01.jpg", caption: "Pembukaan kelas upgrading rutin" },
+      { src: "/images/org/proker/upgrading-02.jpg", caption: "Diskusi studi kasus bersama pengurus" },
+      { src: "/images/org/proker/upgrading-03.jpg", caption: "Demo workflow desain & template cepat" },
+      { src: "/images/org/proker/upgrading-04.jpg", caption: "Pendampingan teknis tiap kelompok" },
+      { src: "/images/org/proker/upgrading-05.jpg", caption: "Presentasi hasil mini project peserta" },
+      { src: "/images/org/proker/upgrading-06.jpg", caption: "Review & umpan balik antar divisi" },
+      { src: "/images/org/proker/upgrading-07.jpg", caption: "Sesi santai & coffee break" },
+      { src: "/images/org/proker/upgrading-08.jpg", caption: "Foto dokumentasi akhir sesi" },
+    ],
+  },
+  {
+    id: "VK-04",
+    vaultNo: "VAULT 04",
+    title: "BAKTI SOSIAL & PENUTUPAN PERIODE",
+    division: "HUMAS, SOSIAL & LPJ",
+    date: "FEBRUARI 2026",
+    role: "Tim Media & Laporan Akhir",
+    summary:
+      "Momen kegiatan pengabdian masyarakat, penyerahan donasi, serta sidang laporan pertanggungjawaban akhir tahun kepengurusan.",
+    photos: [
+      { src: "/images/org/proker/baksos-01.jpg", caption: "Pengumpulan & pengemasan paket donasi" },
+      { src: "/images/org/proker/baksos-02.jpg", caption: "Persiapan logistik menuju lokasi baksos" },
+      { src: "/images/org/proker/baksos-03.jpg", caption: "Penyerahan simbolis bersama perwakilan" },
+      { src: "/images/org/proker/baksos-04.jpg", caption: "Aktivitas interaktif bersama warga sekitar" },
+      { src: "/images/org/proker/baksos-05.jpg", caption: "Distribusi bantuan tahap kedua" },
+      { src: "/images/org/proker/baksos-06.jpg", caption: "Rapat persiapan sidang laporan akhir" },
+      { src: "/images/org/proker/baksos-07.jpg", caption: "Pemaparan LPJ satu periode penuh" },
+      { src: "/images/org/proker/baksos-08.jpg", caption: "Serah terima jabatan & apresiasi" },
+      { src: "/images/org/proker/baksos-09.jpg", caption: "Foto keluarga besar kabinet periode ini" },
+    ],
+  },
+];

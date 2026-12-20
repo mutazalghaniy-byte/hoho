@@ -47,7 +47,7 @@ const inkRevealVariants = {
 };
 
 const badgeFullText = "IRON MINDED // CODE DRIVEN";
-const mainHeaderWords = ["THE", "CREATOR", "BEHIND", "THE", "IRON"];
+const mainHeaderWords = ["THE", "CREATOR", "BEHIND", "THE", "WEB"];
 
 export default function About() {
   const frameRef = useRef(null);
@@ -166,7 +166,7 @@ export default function About() {
             transition={{ delay: 0.55, duration: 0.55 }}
             className="mt-2 font-heading italic text-lg sm:text-xl text-ash"
           >
-            Discipline, stark contrast, and relentless iteration.
+            Discipline, hard worker, and responsible.
           </motion.p>
         </div>
 
@@ -260,7 +260,7 @@ export default function About() {
                     {isHovered || showFullGuts ? "THE STRUGGLER" : "BRANDED CREATOR"}
                   </span>
                   <strong className="font-display text-sm tracking-[0.2em] text-bone">
-                    {isHovered || showFullGuts ? "GUTS // MUTAZ" : "MUTAZ"}
+                    {isHovered || showFullGuts ? "GUTS // GHANIY" : "GHANIY"}
                   </strong>
                 </div>
                 <span className="font-mono text-[9px] tracking-[0.18em] text-ash border border-iron px-2 py-1">
