@@ -27,7 +27,7 @@ const roleTitles = [
 ];
 
 const quoteFullText =
-  "“Between shadow and iron, every interface is carved with unyielding intent.”";
+  "“I Guess Even if You Force Back What Was Lost... It Still Won't Be the Way It Was.”";
 
 export default function Hero() {
   const panelRef = useRef(null);
@@ -181,7 +181,7 @@ export default function Hero() {
         >
           <span className="flex items-center gap-2">
             <span className="inline-block h-1.5 w-1.5 bg-blood animate-ping" />
-            CHRONICLE // VOL. 01 — THE STRUGGLER
+            VOL. 01 — THE STRUGGLER
           </span>
           <motion.span
             animate={{ opacity: [0.7, 1, 0.5, 1, 0.7] }}
@@ -320,10 +320,9 @@ export default function Hero() {
                   transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                   className="font-semibold text-bone underline decoration-blood/70 underline-offset-4"
                 >
-                  Mutaz
+                  Ghaniy
                 </motion.strong>{" "}
-                — a frontend engineer and visual storyteller crafting brutalist,
-                manga-inspired digital experiences built to endure.
+                — someone who is still searching for the meaning of life.
               </motion.p>
             </div>
 
@@ -821,7 +820,7 @@ export default function Hero() {
                   {/* Pelat Nama Tarot Klasik di Bawah */}
                   <div className="relative z-20 border-t border-[#d4af37]/35 bg-obsidian/95 px-4 py-2.5 text-center">
                     <p className="font-display text-base font-extrabold tracking-[0.28em] text-[#f3e6c8]">
-                      MUTAZ
+                      GHANIY
                     </p>
                     <p className="mt-0.5 font-mono text-[9px] tracking-[0.24em] text-blood font-bold">
                       ARCHITECT OF SHADOW &amp; IRON
