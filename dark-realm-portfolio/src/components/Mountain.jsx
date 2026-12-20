@@ -412,9 +412,9 @@ export default function Mountain() {
     <section id="mountain" className="border-b border-iron py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionTitle
-          chapter="CHAPTER 03 // SUMMIT JOURNEY"
+          chapter="CHAPTER 03 // MOUNTAIN JOURNEY"
           title="CHRONICLES ABOVE THE CLOUDS"
-          subtitle="Jejak pendakian, ketahanan mental, dan dokumentasi visual dari puncak Gunung Merbabu hingga Gunung Sumbing."
+          subtitle="Jejak pendakian, ketahanan mental, dan dokumentasi visual dari keindahan alam yang menantang."
         />
 
         <motion.div
