@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
+  ArrowLeft,
   Folder,
   FolderOpen,
   Images,
@@ -19,6 +21,7 @@ import {
   Play,
   Pause,
 } from "lucide-react";
+import MainLayout from "../layouts/MainLayout";
 import { orgProjects, designFolders, prokerVaults } from "../data/organization";
 
 const fallbackGradients = [
@@ -74,7 +77,7 @@ function SafeImage({
 }
 
 // =========================================================
-// KOMPONEN SATU FOLDER GLASS (TRANSPARAN + HOVER PEEK)
+// SATU FOLDER GLASS (TRANSPARAN + HOVER PEEK)
 // =========================================================
 function GlassDesignFolder({
   folder,
@@ -85,7 +88,6 @@ function GlassDesignFolder({
 }) {
   const peekImages = folder.images.slice(0, 4);
 
-  // Posisi kipas kartu desain saat kursor menyentuh folder glass
   const fanPositions = [
     { x: -78, y: -68, rotate: -14, scale: 1.0 },
     { x: -26, y: -88, rotate: -4, scale: 1.04 },
@@ -93,7 +95,6 @@ function GlassDesignFolder({
     { x: 78, y: -68, rotate: 14, scale: 1.0 },
   ];
 
-  // Posisi awal di dalam folder (terlihat samar menembus kaca buram)
   const restPositions = [
     { x: -34, y: 18, rotate: -7, scale: 0.96 },
     { x: -12, y: 8, rotate: -2, scale: 0.98 },
@@ -131,13 +132,12 @@ function GlassDesignFolder({
           }`}
         />
 
-        {/* BACK PLATE KACA + TAB KIRI ATAS */}
+        {/* Back plate kaca + tab kiri atas */}
         <div
           className={`absolute inset-x-0 top-0 bottom-0 rounded-xl rounded-tl-none border bg-white/[0.04] backdrop-blur-xl transition-colors duration-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_24px_50px_rgba(0,0,0,0.65)] ${
             isHovered ? "border-[#ff4f61]/60" : "border-white/20"
           }`}
         >
-          {/* Tab Folder Kaca */}
           <div
             className={`absolute -top-7 left-0 flex h-7 items-center gap-2 rounded-t-lg border border-b-0 px-3.5 font-mono text-[10px] tracking-[0.2em] backdrop-blur-xl transition-colors ${
               isHovered
@@ -150,11 +150,10 @@ function GlassDesignFolder({
             <span className="text-white/60">// {folder.tag}</span>
           </div>
 
-          {/* Pantulan halus di dalam belakang folder */}
           <div className="pointer-events-none absolute inset-0 rounded-xl rounded-tl-none bg-gradient-to-br from-white/[0.08] via-transparent to-[#ff2a3c]/[0.08]" />
         </div>
 
-        {/* KARTU DESAIN DI DALAM FOLDER (Terlihat samar lewat kaca, menyebar saat hover) */}
+        {/* Kartu desain di dalam folder */}
         <div className="pointer-events-none absolute inset-x-3 top-3 bottom-4 z-10 flex items-start justify-center">
           {peekImages.map((img, i) => {
             const target = isHovered
@@ -200,7 +199,7 @@ function GlassDesignFolder({
           })}
         </div>
 
-        {/* FRONT FLAP FROSTED GLASS (Membuka miring 3D saat disentuh kursor) */}
+        {/* Front flap frosted glass */}
         <motion.div
           animate={{
             rotateX: isHovered ? -34 : 0,
@@ -214,7 +213,6 @@ function GlassDesignFolder({
               : "border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.38),inset_0_-10px_24px_rgba(0,0,0,0.25),0_18px_40px_rgba(0,0,0,0.6)]"
           }`}
         >
-          {/* Kilap Diagonal Kaca */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -222,11 +220,8 @@ function GlassDesignFolder({
                 "linear-gradient(125deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.05) 34%, transparent 56%)",
             }}
           />
-
-          {/* Garis Highlight Atas Kaca */}
           <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-white/75 via-[#ff6b7a]/70 to-transparent" />
 
-          {/* Baris Atas */}
           <div className="relative flex items-start justify-between gap-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/30 bg-white/[0.12] text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
               {isHovered ? (
@@ -241,7 +236,6 @@ function GlassDesignFolder({
             </span>
           </div>
 
-          {/* Judul & Deskripsi */}
           <div className="relative">
             <h4 className="font-display text-lg font-extrabold tracking-wide text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] group-hover:text-[#ff6b7a] transition-colors">
               {folder.title}
@@ -251,7 +245,6 @@ function GlassDesignFolder({
             </p>
           </div>
 
-          {/* Baris Bawah */}
           <div className="relative flex items-center justify-between border-t border-white/20 pt-2.5 font-mono text-[9px] tracking-[0.2em]">
             <span className="text-white/70">
               {isHovered ? "PEEKING PREVIEW..." : "HOVER TO PEEK"}
@@ -274,14 +267,12 @@ function DesignFoldersCarousel({ folders, onOpen }) {
   const [isPaused, setIsPaused] = useState(false);
   const [hoveredKey, setHoveredKey] = useState(null);
 
-  // Gandakan array 2x agar perputaran marquee 100% menyambung tanpa patah
   const sixFolders = folders.slice(0, 6);
   const trackItems = [...sixFolders, ...sixFolders];
   const animationStopped = isPaused || hoveredKey !== null;
 
   return (
     <div className="relative">
-      {/* Definisi keyframe animasi bergilir tanpa perlu ubah index.css */}
       <style>{`
         @keyframes orgGlassFolderMarquee {
           0% {
@@ -327,9 +318,8 @@ function DesignFoldersCarousel({ folders, onOpen }) {
         </button>
       </div>
 
-      {/* Rel Viewport Folder Glass dengan Cahaya Ambient di Belakang */}
-      <div className="relative overflow-x-clip">
-        {/* Cahaya Ambient agar efek kaca buram (backdrop-blur) benar-benar hidup */}
+      {/* Rel Viewport Folder Glass */}
+      <div className="relative isolate overflow-x-clip">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-20 bottom-6 -z-10 overflow-hidden"
@@ -339,14 +329,13 @@ function DesignFoldersCarousel({ folders, onOpen }) {
           <div className="absolute right-[8%] top-8 h-52 w-52 rounded-full bg-white/[0.11] blur-[95px]" />
         </div>
 
-        {/* Mask tepi kiri/kanan + ruang atas luas (pt-32) supaya foto kipas tidak terpotong */}
         <div
           className="relative pt-32 pb-12"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+              "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
             maskImage:
-              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+              "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
           }}
         >
           <div
@@ -381,15 +370,13 @@ function DesignFoldersCarousel({ folders, onOpen }) {
 }
 
 // =========================================================
-// KOMPONEN ARSIP FOTO PROKER (VAULT HORIZONTAL + SPREAD BANYAK FOTO)
+// ARSIP FOTO PROKER (VAULT HORIZONTAL + SPREAD BANYAK FOTO)
 // =========================================================
 function ProkerVaultCard({ vault, index, onOpenVault }) {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Tampilkan hingga 7 foto sekaligus saat vault disentuh kursor
   const spreadPhotos = vault.photos.slice(0, 7);
 
-  // Posisi menyebar 2 baris melengkung di atas / sekitar vault
   const spreadLayout = [
     { x: -165, y: -62, rotate: -16, scale: 0.96, z: 11 },
     { x: -108, y: -96, rotate: -10, scale: 1.0, z: 12 },
@@ -421,7 +408,7 @@ function ProkerVaultCard({ vault, index, onOpenVault }) {
         isHovered ? "z-40" : "z-10"
       }`}
     >
-      {/* TAMPILAN BANYAK FOTO YANG KELUAR MENYEBAR SAAT HOVER */}
+      {/* Tampilan banyak foto menyebar saat hover */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-center">
         {spreadPhotos.map((photo, pIdx) => {
           const pos = spreadLayout[pIdx] || spreadLayout[3];
@@ -469,7 +456,7 @@ function ProkerVaultCard({ vault, index, onOpenVault }) {
         })}
       </div>
 
-      {/* BENTUK BINDER / ARCHIVE VAULT HORIZONTAL */}
+      {/* Bentuk binder / archive vault horizontal */}
       <div
         className={`relative z-20 grid grid-cols-1 md:grid-cols-12 overflow-hidden border bg-[#0b0a0a] transition-all duration-300 ${
           isHovered
@@ -477,7 +464,6 @@ function ProkerVaultCard({ vault, index, onOpenVault }) {
             : "border-iron shadow-[0_14px_35px_rgba(0,0,0,0.85)]"
         }`}
       >
-        {/* Punggung Kiri Binder (Spine Crimson) */}
         <div className="md:col-span-3 flex flex-col justify-between border-b md:border-b-0 md:border-r border-iron bg-gradient-to-br from-[#1f0a0d] via-[#12080a] to-[#0b0a0a] p-5">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.22em] text-[#ff2a3c]">
@@ -504,7 +490,6 @@ function ProkerVaultCard({ vault, index, onOpenVault }) {
           </div>
         </div>
 
-        {/* Bagian Tengah: Judul Proker & Preview Strip */}
         <div className="md:col-span-6 flex flex-col justify-between p-5 sm:p-6">
           <div>
             <span className="font-mono text-[10px] tracking-[0.22em] text-blood font-bold">
@@ -529,7 +514,6 @@ function ProkerVaultCard({ vault, index, onOpenVault }) {
           </div>
         </div>
 
-        {/* Bagian Kanan: Filmstrip Thumbnail Grid (4 Preview Cepat) */}
         <div className="md:col-span-3 grid grid-cols-2 gap-1 border-t md:border-t-0 md:border-l border-iron bg-[#070606] p-2">
           {vault.photos.slice(0, 4).map((photo, idx) => (
             <div
@@ -559,10 +543,10 @@ function ProkerVaultCard({ vault, index, onOpenVault }) {
 }
 
 // =========================================================
-// KOMPONEN UTAMA ORGANIZATION PROKER
-// Urutan: 01 Projects -> 02 (6) Rolling Glass Folders -> 03 Proker Vaults
+// HALAMAN UTAMA: src/pages/OrganizationPage.jsx
+// Termasuk Navbar & Footer (MainLayout) + Margin Kiri/Kanan
 // =========================================================
-export default function OrganizationProker() {
+export default function OrganizationPage() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeFolder, setActiveFolder] = useState(null);
   const [designIndex, setDesignIndex] = useState(0);
@@ -597,7 +581,7 @@ export default function OrganizationProker() {
       }
 
       if (e.key === "ArrowRight") {
-        if (activeFolder && activeFolder.images.length > 0) {
+        if (activeFolder && activeFolder.images?.length > 0) {
           setDesignIndex((prev) => (prev + 1) % activeFolder.images.length);
         } else if (activeVault && vaultZoomIndex !== null) {
           setVaultZoomIndex((prev) => (prev + 1) % activeVault.photos.length);
@@ -605,7 +589,7 @@ export default function OrganizationProker() {
       }
 
       if (e.key === "ArrowLeft") {
-        if (activeFolder && activeFolder.images.length > 0) {
+        if (activeFolder && activeFolder.images?.length > 0) {
           setDesignIndex((prev) =>
             prev === 0 ? activeFolder.images.length - 1 : prev - 1
           );
@@ -632,234 +616,262 @@ export default function OrganizationProker() {
   };
 
   return (
-    <div className="space-y-24 pb-10">
-      {/* =========================================================
-          HERO HEADER HALAMAN ORGANISASI & NAVIGASI CEPAT 3 BAGIAN
-      ========================================================= */}
-      <section className="border-b border-iron pb-10">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-blood font-bold mb-3">
-          <Terminal size={13} />
-          <span>1 FULL TERM // 2025 — 2026</span>
-        </div>
+    <MainLayout>
+      {/* Container dengan margin & padding lega atas, bawah, kiri, kanan */}
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 md:px-12 pt-28 pb-24 md:pt-32">
+        {/* Top Breadcrumb Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-iron bg-charcoal/50 px-4 py-2.5 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] text-ash"
+        >
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-2 text-bone/80 hover:text-blood transition-colors"
+          >
+            <ArrowLeft
+              size={13}
+              className="text-blood transition-transform duration-300 group-hover:-translate-x-1"
+            />
+            <span>RETURN TO REALM</span>
+          </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-          <div className="lg:col-span-8">
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-bone leading-[1.05]">
-              TENURE, <span className="text-blood">PROJECTS</span> &amp; VISUAL
-              ARCHIVES
-            </h1>
-            <p className="mt-4 font-heading italic text-lg sm:text-xl text-ash max-w-2xl">
-              Rangkuman karya yang telah saya bangun selama satu periode
-              kepengurusan: mulai dari proyek digital, 6 direktori karya desain,
-              hingga arsip dokumentasi penuh tiap program kerja.
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
-            <a
-              href="#org-projects"
-              className="border border-blood bg-blood/15 px-3 py-2 font-mono text-[10px] font-bold tracking-[0.18em] text-bone hover:bg-blood transition-colors"
-            >
-              01 // PROJECTS
-            </a>
-            <a
-              href="#org-designs"
-              className="border border-iron bg-charcoal px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-bone/85 hover:border-blood hover:text-bone transition-colors"
-            >
-              02 // 6 FOLDERS
-            </a>
-            <a
-              href="#org-proker"
-              className="border border-iron bg-charcoal px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-bone/85 hover:border-blood hover:text-bone transition-colors"
-            >
-              03 // PROKER
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          BAGIAN 01: PROJEK YANG SUDAH SAYA BUAT
-      ========================================================= */}
-      <section id="org-projects" className="scroll-mt-28">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-iron/80 pb-4">
-          <div>
-            <span className="block font-mono text-[10px] tracking-[0.26em] text-blood font-bold mb-1.5">
-              ARCHIVE 01 // BUILT OUTPUT
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-bone">
-              PROJEK YANG SUDAH SAYA BUAT
-            </h2>
-          </div>
-          <span className="border border-iron bg-obsidian px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-ash">
-            {orgProjects.length} WORKS ARCHIVED
+          <span className="text-blood font-bold">
+            GUILD ARCHIVE // 1-YEAR TENURE
           </span>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {orgProjects.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="manga-panel group flex flex-col justify-between overflow-hidden border border-iron bg-[#0a0909] transition-colors hover:border-[#ff2a3c]"
-            >
-              <div
-                onClick={() => setSelectedProject(project)}
-                className="relative aspect-[16/9] cursor-pointer overflow-hidden border-b border-iron bg-obsidian"
-              >
-                <SafeImage
-                  src={project.coverImage}
-                  alt={project.title}
-                  fallbackLabel={project.title}
-                  toneIndex={idx}
-                  className="grayscale contrast-115 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
-                />
-                <div className="pointer-events-none absolute inset-0 manga-screentone opacity-25" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/35" />
+        <div className="space-y-24">
+          {/* =========================================================
+              HERO HEADER HALAMAN ORGANISASI & NAVIGASI CEPAT 3 BAGIAN
+          ========================================================= */}
+          <section className="border-b border-iron pb-10">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-blood font-bold mb-3">
+              <Terminal size={13} />
+              <span>1 FULL TERM // 2025 — 2026</span>
+            </div>
 
-                <span className="absolute top-3 left-3 border border-iron bg-obsidian/90 px-2.5 py-1 font-mono text-[9px] font-bold tracking-[0.2em] text-blood">
-                  {project.code}
-                </span>
-
-                <span className="absolute top-3 right-3 border border-blood/70 bg-blood/20 px-2.5 py-1 font-mono text-[9px] font-bold tracking-[0.2em] text-bone backdrop-blur-xs">
-                  {project.status}
-                </span>
-
-                <div className="absolute bottom-3 right-3 inline-flex items-center gap-1 border border-iron bg-obsidian/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-bone group-hover:border-[#ff2a3c] group-hover:text-[#ff2a3c] transition-colors">
-                  <span>INSPECT</span>
-                  <ArrowUpRight size={11} />
-                </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div className="lg:col-span-8">
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-bone leading-[1.05]">
+                  TENURE, <span className="text-blood">PROJECTS</span> &amp;
+                  VISUAL ARCHIVES
+                </h1>
+                <p className="mt-4 font-heading italic text-lg sm:text-xl text-ash max-w-2xl">
+                  Rangkuman karya yang telah saya bangun selama satu periode
+                  kepengurusan: mulai dari proyek digital, 6 direktori karya
+                  desain, hingga arsip dokumentasi penuh tiap program kerja.
+                </p>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.2em] text-ash mb-2">
-                    <span className="text-blood font-bold">
-                      {project.category}
+              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
+                <a
+                  href="#org-projects"
+                  className="border border-blood bg-blood/15 px-3 py-2 font-mono text-[10px] font-bold tracking-[0.18em] text-bone hover:bg-blood transition-colors"
+                >
+                  01 // PROJECTS
+                </a>
+                <a
+                  href="#org-designs"
+                  className="border border-iron bg-charcoal px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-bone/85 hover:border-blood hover:text-bone transition-colors"
+                >
+                  02 // 6 FOLDERS
+                </a>
+                <a
+                  href="#org-proker"
+                  className="border border-iron bg-charcoal px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-bone/85 hover:border-blood hover:text-bone transition-colors"
+                >
+                  03 // PROKER
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* =========================================================
+              BAGIAN 01: PROJEK YANG SUDAH SAYA BUAT
+          ========================================================= */}
+          <section id="org-projects" className="scroll-mt-28">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-iron/80 pb-4">
+              <div>
+                <span className="block font-mono text-[10px] tracking-[0.26em] text-blood font-bold mb-1.5">
+                  ARCHIVE 01 // BUILT OUTPUT
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-bone">
+                  PROJEK YANG SUDAH SAYA BUAT
+                </h2>
+              </div>
+              <span className="border border-iron bg-obsidian px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-ash">
+                {orgProjects.length} WORKS ARCHIVED
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+              {orgProjects.map((project, idx) => (
+                <motion.article
+                  key={project.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  className="manga-panel group flex flex-col justify-between overflow-hidden border border-iron bg-[#0a0909] transition-colors hover:border-[#ff2a3c]"
+                >
+                  <div
+                    onClick={() => setSelectedProject(project)}
+                    className="relative aspect-[16/9] cursor-pointer overflow-hidden border-b border-iron bg-obsidian"
+                  >
+                    <SafeImage
+                      src={project.coverImage}
+                      alt={project.title}
+                      fallbackLabel={project.title}
+                      toneIndex={idx}
+                      className="grayscale contrast-115 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 manga-screentone opacity-25" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/35" />
+
+                    <span className="absolute top-3 left-3 border border-iron bg-obsidian/90 px-2.5 py-1 font-mono text-[9px] font-bold tracking-[0.2em] text-blood">
+                      {project.code}
                     </span>
-                    <span>{project.year}</span>
-                  </div>
 
-                  <h3 className="font-display text-xl font-extrabold tracking-wide text-bone group-hover:text-[#ff2a3c] transition-colors">
-                    {project.title}
-                  </h3>
+                    <span className="absolute top-3 right-3 border border-blood/70 bg-blood/20 px-2.5 py-1 font-mono text-[9px] font-bold tracking-[0.2em] text-bone backdrop-blur-xs">
+                      {project.status}
+                    </span>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-ash">
-                    {project.summary}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-iron/80">
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="border border-iron bg-obsidian px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-bone/85"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.18em]">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="cursor-pointer font-bold text-bone hover:text-[#ff2a3c] transition-colors"
-                    >
-                      VIEW DETAIL &rarr;
-                    </button>
-
-                    <div className="flex items-center gap-3">
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-ash hover:text-bone transition-colors"
-                        >
-                          <Github size={13} />
-                          <span>REPO</span>
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[#ff2a3c] hover:text-bone transition-colors"
-                        >
-                          <ExternalLink size={13} />
-                          <span>LIVE</span>
-                        </a>
-                      )}
+                    <div className="absolute bottom-3 right-3 inline-flex items-center gap-1 border border-iron bg-obsidian/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-bone group-hover:border-[#ff2a3c] group-hover:text-[#ff2a3c] transition-colors">
+                      <span>INSPECT</span>
+                      <ArrowUpRight size={11} />
                     </div>
                   </div>
-                </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.2em] text-ash mb-2">
+                        <span className="text-blood font-bold">
+                          {project.category}
+                        </span>
+                        <span>{project.year}</span>
+                      </div>
+
+                      <h3 className="font-display text-xl font-extrabold tracking-wide text-bone group-hover:text-[#ff2a3c] transition-colors">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-ash">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-iron/80">
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="border border-iron bg-obsidian px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-bone/85"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.18em]">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="cursor-pointer font-bold text-bone hover:text-[#ff2a3c] transition-colors"
+                        >
+                          VIEW DETAIL &rarr;
+                        </button>
+
+                        <div className="flex items-center gap-3">
+                          {project.repoUrl && (
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-ash hover:text-bone transition-colors"
+                            >
+                              <Github size={13} />
+                              <span>REPO</span>
+                            </a>
+                          )}
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-[#ff2a3c] hover:text-bone transition-colors"
+                            >
+                              <ExternalLink size={13} />
+                              <span>LIVE</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </section>
+
+          {/* =========================================================
+              BAGIAN 02: 6 FOLDER GLASS YANG BERGILIR
+          ========================================================= */}
+          <section id="org-designs" className="scroll-mt-28">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-iron/80 pb-4">
+              <div>
+                <span className="block font-mono text-[10px] tracking-[0.26em] text-blood font-bold mb-1.5">
+                  ARCHIVE 02 // 6 GLASS DESIGN FOLDERS
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-bone">
+                  FOLDER KARYA DESAIN
+                </h2>
               </div>
-            </motion.article>
-          ))}
-        </div>
-      </section>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1 font-mono text-[10px] tracking-[0.18em] text-bone backdrop-blur-md">
+                <Layers size={12} className="text-[#ff596a]" />
+                <span>SENTUH UNTUK JEDA &bull; KLIK UNTUK GAMBAR LENGKAP</span>
+              </span>
+            </div>
 
-      {/* =========================================================
-          BAGIAN 02: 6 FOLDER GLASS YANG BERGILIR (CAROUSEL MARQUEE)
-      ========================================================= */}
-      <section id="org-designs" className="scroll-mt-28">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-iron/80 pb-4">
-          <div>
-            <span className="block font-mono text-[10px] tracking-[0.26em] text-blood font-bold mb-1.5">
-              ARCHIVE 02 // 6 GLASS DESIGN FOLDERS
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-bone">
-              FOLDER KARYA DESAIN
-            </h2>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1 font-mono text-[10px] tracking-[0.18em] text-bone backdrop-blur-md">
-            <Layers size={12} className="text-[#ff596a]" />
-            <span>SENTUH UNTUK JEDA &bull; KLIK UNTUK GAMBAR LENGKAP</span>
-          </span>
-        </div>
-
-        <DesignFoldersCarousel
-          folders={designFolders}
-          onOpen={openFolderModal}
-        />
-      </section>
-
-      {/* =========================================================
-          BAGIAN 03: ARSIP FOTO SETIAP PROKER
-      ========================================================= */}
-      <section id="org-proker" className="scroll-mt-28">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-iron/80 pb-4">
-          <div>
-            <span className="block font-mono text-[10px] tracking-[0.26em] text-blood font-bold mb-1.5">
-              ARCHIVE 03 // PROGRAM KERJA DOCUMENTATION
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-bone">
-              DOKUMENTASI FOTO PROKER
-            </h2>
-          </div>
-          <span className="inline-flex items-center gap-1.5 border border-iron bg-obsidian px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-ash">
-            <Images size={12} className="text-[#ff2a3c]" />
-            <span>SENTUH UNTUK SEBAR FOTO &bull; KLIK BUKA SEMUA</span>
-          </span>
-        </div>
-
-        <div className="space-y-10 pt-8">
-          {prokerVaults.map((vault, index) => (
-            <ProkerVaultCard
-              key={vault.id}
-              vault={vault}
-              index={index}
-              onOpenVault={openVaultModal}
+            <DesignFoldersCarousel
+              folders={designFolders}
+              onOpen={openFolderModal}
             />
-          ))}
+          </section>
+
+          {/* =========================================================
+              BAGIAN 03: ARSIP FOTO SETIAP PROKER
+          ========================================================= */}
+          <section id="org-proker" className="scroll-mt-28">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-iron/80 pb-4">
+              <div>
+                <span className="block font-mono text-[10px] tracking-[0.26em] text-blood font-bold mb-1.5">
+                  ARCHIVE 03 // PROGRAM KERJA DOCUMENTATION
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-bone">
+                  DOKUMENTASI FOTO PROKER
+                </h2>
+              </div>
+              <span className="inline-flex items-center gap-1.5 border border-iron bg-obsidian px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-ash">
+                <Images size={12} className="text-[#ff2a3c]" />
+                <span>SENTUH UNTUK SEBAR FOTO &bull; KLIK BUKA SEMUA</span>
+              </span>
+            </div>
+
+            <div className="space-y-10 pt-8">
+              {prokerVaults.map((vault, index) => (
+                <ProkerVaultCard
+                  key={vault.id}
+                  vault={vault}
+                  index={index}
+                  onOpenVault={openVaultModal}
+                />
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
       {/* =========================================================
           MODAL 1: DETAIL PROJEK
@@ -943,7 +955,7 @@ export default function OrganizationProker() {
                   <div className="flex gap-3 font-mono text-[10px] font-bold tracking-[0.2em]">
                     {selectedProject.repoUrl && (
                       <a
-                        href={selectedProject.repoUrl}
+                        href={projectSafeUrl(selectedProject.repoUrl)}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 border border-iron px-4 py-2 text-bone hover:border-blood"
@@ -954,7 +966,7 @@ export default function OrganizationProker() {
                     )}
                     {selectedProject.liveUrl && (
                       <a
-                        href={selectedProject.liveUrl}
+                        href={projectSafeUrl(selectedProject.liveUrl)}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 border border-blood bg-blood px-4 py-2 text-bone hover:bg-transparent"
@@ -975,7 +987,7 @@ export default function OrganizationProker() {
           MODAL 2: GALERI GAMBAR LENGKAP (DARI 6 FOLDER GLASS)
       ========================================================= */}
       <AnimatePresence>
-        {activeFolder && activeFolder.images.length > 0 && (
+        {activeFolder && activeFolder.images?.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -1171,80 +1183,86 @@ export default function OrganizationProker() {
           MODAL 3B: LIGHTBOX ZOOM SATU FOTO DARI GRID PROKER
       ========================================================= */}
       <AnimatePresence>
-        {activeVault && vaultZoomIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setVaultZoomIndex(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4 sm:p-6"
-          >
+        {activeVault &&
+          vaultZoomIndex !== null &&
+          activeVault.photos?.[vaultZoomIndex] && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl border border-[#ff2a3c] bg-obsidian"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setVaultZoomIndex(null)}
+              className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4 sm:p-6"
             >
-              <div className="flex items-center justify-between border-b border-iron bg-charcoal px-5 py-2.5 font-mono text-[10px] tracking-[0.2em]">
-                <span className="text-bone truncate">
-                  {activeVault.photos[vaultZoomIndex].caption}
-                </span>
-                <div className="flex items-center gap-4 shrink-0">
-                  <span className="text-[#ff2a3c] font-bold">
-                    {String(vaultZoomIndex + 1).padStart(2, "0")} /{" "}
-                    {String(activeVault.photos.length).padStart(2, "0")}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-5xl border border-[#ff2a3c] bg-obsidian"
+              >
+                <div className="flex items-center justify-between border-b border-iron bg-charcoal px-5 py-2.5 font-mono text-[10px] tracking-[0.2em]">
+                  <span className="text-bone truncate">
+                    {activeVault.photos[vaultZoomIndex].caption}
                   </span>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <span className="text-[#ff2a3c] font-bold">
+                      {String(vaultZoomIndex + 1).padStart(2, "0")} /{" "}
+                      {String(activeVault.photos.length).padStart(2, "0")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setVaultZoomIndex(null)}
+                      className="inline-flex cursor-pointer items-center gap-1 text-ash hover:text-bone"
+                    >
+                      <span>BACK</span>
+                      <X size={15} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="relative flex aspect-video w-full items-center justify-center bg-black overflow-hidden">
+                  <SafeImage
+                    src={activeVault.photos[vaultZoomIndex].src}
+                    alt={activeVault.photos[vaultZoomIndex].caption}
+                    fallbackLabel={activeVault.photos[vaultZoomIndex].caption}
+                    toneIndex={vaultZoomIndex}
+                    className="!object-contain"
+                  />
+
                   <button
                     type="button"
-                    onClick={() => setVaultZoomIndex(null)}
-                    className="inline-flex cursor-pointer items-center gap-1 text-ash hover:text-bone"
+                    aria-label="Foto sebelumnya"
+                    onClick={() =>
+                      setVaultZoomIndex((prev) =>
+                        prev === 0 ? activeVault.photos.length - 1 : prev - 1
+                      )
+                    }
+                    className="absolute left-3 flex h-10 w-10 cursor-pointer items-center justify-center border border-iron bg-obsidian/90 text-bone hover:border-[#ff2a3c] hover:text-[#ff2a3c]"
                   >
-                    <span>BACK</span>
-                    <X size={15} />
+                    <ChevronLeft size={20} />
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-label="Foto berikutnya"
+                    onClick={() =>
+                      setVaultZoomIndex(
+                        (prev) => (prev + 1) % activeVault.photos.length
+                      )
+                    }
+                    className="absolute right-3 flex h-10 w-10 cursor-pointer items-center justify-center border border-iron bg-obsidian/90 text-bone hover:border-[#ff2a3c] hover:text-[#ff2a3c]"
+                  >
+                    <ChevronRight size={20} />
                   </button>
                 </div>
-              </div>
-
-              <div className="relative flex aspect-video w-full items-center justify-center bg-black overflow-hidden">
-                <SafeImage
-                  src={activeVault.photos[vaultZoomIndex].src}
-                  alt={activeVault.photos[vaultZoomIndex].caption}
-                  fallbackLabel={activeVault.photos[vaultZoomIndex].caption}
-                  toneIndex={vaultZoomIndex}
-                  className="!object-contain"
-                />
-
-                <button
-                  type="button"
-                  aria-label="Foto sebelumnya"
-                  onClick={() =>
-                    setVaultZoomIndex((prev) =>
-                      prev === 0 ? activeVault.photos.length - 1 : prev - 1
-                    )
-                  }
-                  className="absolute left-3 flex h-10 w-10 cursor-pointer items-center justify-center border border-iron bg-obsidian/90 text-bone hover:border-[#ff2a3c] hover:text-[#ff2a3c]"
-                >
-                  <ChevronLeft size={20} />
-                </button>
-
-                <button
-                  type="button"
-                  aria-label="Foto berikutnya"
-                  onClick={() =>
-                    setVaultZoomIndex(
-                      (prev) => (prev + 1) % activeVault.photos.length
-                    )
-                  }
-                  className="absolute right-3 flex h-10 w-10 cursor-pointer items-center justify-center border border-iron bg-obsidian/90 text-bone hover:border-[#ff2a3c] hover:text-[#ff2a3c]"
-                >
-                  <ChevronRight size={20} />
-                </button>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
+          )}
       </AnimatePresence>
-    </div>
+    </MainLayout>
   );
+}
+
+function projectSafeUrl(url) {
+  return url;
 }
